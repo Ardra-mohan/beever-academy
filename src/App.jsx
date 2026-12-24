@@ -8,7 +8,7 @@ import {
   MapPin, Phone, Mail, Facebook, Instagram, Linkedin, Youtube,
   Quote, Sparkles, X, ArrowRight, CheckCircle2,
   Star, TrendingUp, Clock, MessageSquare, Send,
-  ShieldCheck, BookOpen, Target, Award, Compass
+  ShieldCheck, BookOpen, Target, Award, Compass, AlertCircle
 } from 'lucide-react';
 
 // Import local logo from assets
@@ -20,14 +20,14 @@ import img2 from './assets/img2.jpeg';
 import img3 from './assets/img3.jpeg';
 import img4 from './assets/img4.jpeg';
 import classImg from './assets/class.jpeg';
-import closImg from './assets/clos.png';
+import closImg from './assets/clos.jpeg';
 
 // Import Mentor Images
 import mentor1Img from './assets/mentor 1.jpeg';
 import mentor2Img from './assets/mentor 2.jpeg';
 import mentor3Img from './assets/mentor 3.jpeg';
 import mentor4Img from './assets/mentor 4.jpeg';
-import mentor5Img from './assets/mentor 5.jpeg';
+import mentor5Img from './assets/mentor 5.webp';
 
 const MENTORS_DATA = [
   {
@@ -402,14 +402,15 @@ const InsideGalleryCardItem = React.memo(({ card, i }) => {
         {/* The Image Element Pops Out far outside its Placeholder margin space (scale-150 / 50% larger) on hover */}
         <div className="inside-img-pop-wrapper absolute inset-0 rounded-t-2xl overflow-hidden bg-black/90 group-hover:scale-[1.5] group-hover:-translate-y-8 group-hover:z-[100] group-hover:rounded-2xl group-hover:shadow-[0_35px_90px_-10px_rgba(0,0,0,0.9),0_0_35px_rgba(212,175,55,0.5)] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]">
           {/* Card Main Image */}
-          <img 
-            src={card.img} 
-            alt={card.title} 
-            className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110" 
-            loading="lazy" 
-            width="600" 
-            height="400" 
-          />
+            <img
+              src={card.img}
+              alt={card.title}
+              className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110"
+              loading="lazy"
+              decoding="async"
+              width="600"
+              height="400"
+            />
 
           {/* Burgundy Overlay */}
           <div className="absolute inset-0 bg-gradient-to-t from-burgundy-dark/90 via-burgundy-dark/40 to-transparent opacity-80 group-hover:opacity-95 transition-opacity duration-700 ease-out"></div>
@@ -1213,11 +1214,28 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [currentTestimonial, setCurrentTestimonial] = useState(0);
   const [isTestimonialHovered, setIsTestimonialHovered] = useState(false);
-  const [formStatus, setFormStatus] = useState({ loading: false, submitted: false });
+  const [formStatus, setFormStatus] = useState({ loading: false, submitted: false, error: '', whatsappUrl: '', mailtoUrl: '' });
   const [activeNavSection, setActiveNavSection] = useState('home');
   const [selectedJob, setSelectedJob] = useState(null);
-  const [careerFormStatus, setCareerFormStatus] = useState({ loading: false, submitted: false });
+  const [careerFormStatus, setCareerFormStatus] = useState({ loading: false, error: '', handoff: null });
+  const careerSubmittingRef = useRef(false);
   const [hoveredLocationId, setHoveredLocationId] = useState(null);
+  const [formPopup, setFormPopup] = useState(null);
+  const popupTimerRef = useRef(null);
+
+  const showFormPopup = (popup) => {
+    if (popupTimerRef.current) clearTimeout(popupTimerRef.current);
+    setFormPopup(popup);
+    popupTimerRef.current = setTimeout(() => {
+      setFormPopup(null);
+    }, 7000);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (popupTimerRef.current) clearTimeout(popupTimerRef.current);
+    };
+  }, []);
 
   // Chatbot AI widget states
   const [isChatbotOpen, setIsChatbotOpen] = useState(false);
@@ -1267,20 +1285,25 @@ export default function App() {
   // EFFECT HOOKS
   // ==========================================
 
-  // Loading Screen Timer
+  // Loading Screen Timer — dismiss on DOM ready instead of waiting for every image on the page
   useEffect(() => {
-    const handleLoadComplete = () => {
-      setTimeout(() => {
+    let timerId;
+    const hideLoader = () => {
+      timerId = setTimeout(() => {
         setIsLoading(false);
-      }, 1000); // Luxury branding delay
+      }, 350);
     };
 
-    if (document.readyState === 'complete') {
-      handleLoadComplete();
+    if (document.readyState === 'interactive' || document.readyState === 'complete') {
+      hideLoader();
     } else {
-      window.addEventListener('load', handleLoadComplete);
-      return () => window.removeEventListener('load', handleLoadComplete);
+      document.addEventListener('DOMContentLoaded', hideLoader, { once: true });
     }
+
+    return () => {
+      document.removeEventListener('DOMContentLoaded', hideLoader);
+      if (timerId) clearTimeout(timerId);
+    };
   }, []);
 
   // Hash Change SPA Routing
@@ -1564,13 +1587,30 @@ export default function App() {
   // Form submission handler
   const handleInquirySubmit = (e) => {
     e.preventDefault();
-    setFormStatus({ loading: true, submitted: false });
+    const formEl = e.target;
+    setFormStatus({ loading: true, submitted: false, error: '', whatsappUrl: '', mailtoUrl: '' });
 
-    const name = e.target.querySelector('#name')?.value || '';
-    const phone = e.target.querySelector('#phone')?.value || '';
-    const msg = e.target.querySelector('#msg')?.value || '';
+    const name = (formEl.querySelector('#name')?.value || '').trim();
+    const phone = (formEl.querySelector('#phone')?.value || '').trim();
+    const msg = (formEl.querySelector('#msg')?.value || '').trim();
 
-    // Primary WhatsApp number on the website (+971 50 702 1275)
+    if (!name || !phone || !msg) {
+      setFormStatus({
+        loading: false,
+        submitted: false,
+        error: 'Please fill in all required fields before submitting.',
+        whatsappUrl: '',
+        mailtoUrl: ''
+      });
+      showFormPopup({
+        type: 'error',
+        title: 'Submission failed',
+        message: 'Please fill in your name, phone number, and message.'
+      });
+      return;
+    }
+
+    // Primary WhatsApp number (+971 50 702 1275) & email (info@beeveracademy.com) on the website
     const whatsappNum = "971507021275";
     const formattedMessage = `*New Enquiry - Beever Academy Website*\n\n` +
       `👤 *Name:* ${name}\n` +
@@ -1579,13 +1619,41 @@ export default function App() {
       `_Submitted via Website Enquiry Form_`;
 
     const whatsappUrl = `https://wa.me/${whatsappNum}?text=${encodeURIComponent(formattedMessage)}`;
+    const emailSubject = `New Website Enquiry - ${name}`;
+    const emailBody = `New Enquiry - Beever Academy Website\n\nName: ${name}\nPhone: ${phone}\nMessage:\n${msg}`;
+    const mailtoUrl = `mailto:info@beeveracademy.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
 
-    setTimeout(() => {
-      setFormStatus({ loading: false, submitted: true });
-      e.target.reset();
+    try {
+      // Redirect synchronously inside the click/submit event to avoid browser popup blocking
+      const opened = window.open(whatsappUrl, '_blank');
+      if (!opened) {
+        setFormStatus({
+          loading: false,
+          submitted: false,
+          error: 'Could not redirect automatically (popup blocked). Use the WhatsApp or Email links below.',
+          whatsappUrl,
+          mailtoUrl
+        });
+        showFormPopup({
+          type: 'error',
+          title: 'Submission failed',
+          message: 'Your browser blocked the redirect. Please allow popups or use the direct links below.',
+          whatsappUrl,
+          mailtoUrl
+        });
+        return;
+      }
+      opened.opener = null;
 
-      // Simultaneously redirect to WhatsApp with full enquiry details
-      window.open(whatsappUrl, '_blank');
+      setFormStatus({ loading: false, submitted: true, error: '', whatsappUrl, mailtoUrl });
+      formEl.reset();
+      showFormPopup({
+        type: 'success',
+        title: 'Form submitted successfully',
+        message: 'Redirected to WhatsApp (+971 50 702 1275). You can also send via email below.',
+        whatsappUrl,
+        mailtoUrl
+      });
 
       // Simultaneously open and activate Bee Assistant AI
       const initialHasEmoji = /(\u00a9|\u00ae|[\u2000-\u3300]|\ud83c[\ud000-\udfff]|\ud83d[\ud000-\udfff]|\ud83e[\ud000-\udfff])/g.test(msg);
@@ -1620,7 +1688,22 @@ export default function App() {
           whatsappUrl
         }]);
       }, 1500);
-    }, 800);
+    } catch {
+      setFormStatus({
+        loading: false,
+        submitted: false,
+        error: 'Something went wrong while redirecting. Please use the WhatsApp or Email links below.',
+        whatsappUrl,
+        mailtoUrl
+      });
+      showFormPopup({
+        type: 'error',
+        title: 'Submission failed',
+        message: 'Could not complete form submission. Please try again or use the direct links below.',
+        whatsappUrl,
+        mailtoUrl
+      });
+    }
   };
 
   const handleChatbotSend = (e) => {
@@ -1717,26 +1800,26 @@ export default function App() {
     if (!isChatbotOpen) return null;
 
     return (
-      <div className="fixed bottom-6 right-6 w-[390px] h-[540px] bg-[#170105] border border-gold/30 rounded-2xl shadow-2xl z-[9999] flex flex-col overflow-hidden font-sans transition-all duration-300 animate-chatbot-slide">
+      <div className="fixed bottom-4 right-3 sm:bottom-6 sm:right-6 w-[calc(100vw-1.5rem)] sm:w-[calc(100vw-3rem)] max-w-[390px] h-[min(540px,calc(100dvh-2rem))] sm:h-[min(540px,calc(100dvh-3rem))] max-h-[540px] bg-[#170105] border border-gold/30 rounded-2xl shadow-2xl z-[9999] flex flex-col overflow-hidden font-sans transition-all duration-300 animate-chatbot-slide">
         {/* Chatbot Header */}
-        <div className="bg-[#120002] px-5 py-4 flex justify-between items-center border-b border-gold/15">
-          <div className="flex items-center gap-3">
-            <div className="w-[42px] h-[42px] bg-gold-gradient rounded-full flex-shrink-0 relative overflow-hidden flex justify-center items-center p-[2px]">
+        <div className="flex-shrink-0 bg-[#120002] px-4 py-3 sm:px-5 sm:py-4 flex justify-between items-center gap-3 border-b border-gold/15">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-[38px] h-[38px] sm:w-[42px] sm:h-[42px] bg-gold-gradient rounded-full flex-shrink-0 relative overflow-hidden flex justify-center items-center p-[2px]">
               <div className="w-full h-full bg-[#170105] rounded-full flex justify-center items-center">
                 <Sparkles className="w-5 h-5 text-gold animate-pulse" />
               </div>
               <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-green-500 rounded-full border border-[#170105] animate-pulse"></span>
             </div>
-            <div className="text-left">
-              <h4 className="text-sm font-semibold text-white font-serif tracking-wider flex items-center gap-1.5">
+            <div className="text-left min-w-0">
+              <h4 className="text-sm font-semibold text-white font-serif tracking-wider flex items-center gap-1.5 whitespace-nowrap">
                 BEE ASSISTANT <span className="text-[9px] px-1.5 py-0.5 rounded bg-gold/15 text-gold-light border border-gold/25 font-sans font-bold">AI</span>
               </h4>
-              <p className="text-[10px] text-white/50 tracking-wider">Official AI Assistant</p>
+              <p className="text-[10px] text-white/50 tracking-wider truncate">Official AI Assistant</p>
             </div>
           </div>
           <button
             onClick={() => setIsChatbotOpen(false)}
-            className="text-white/70 hover:text-gold cursor-pointer transition-colors duration-200"
+            className="flex-shrink-0 text-white/70 hover:text-gold cursor-pointer transition-colors duration-200 p-1"
             aria-label="Close Chat"
           >
             <X className="w-5 h-5" />
@@ -1744,15 +1827,15 @@ export default function App() {
         </div>
 
         {/* Chat Messages Body */}
-        <div className="flex-grow p-4 overflow-y-auto bg-[#1f0208] flex flex-col gap-4 scrollbar-thin">
+        <div className="flex-1 min-h-0 p-3 sm:p-4 overflow-y-auto overflow-x-hidden bg-[#1f0208] flex flex-col gap-4 scrollbar-thin">
           {chatbotMessages.map((msg, idx) => (
             <div
               key={idx}
-              className={`flex flex-col max-w-[82%] ${msg.sender === 'user' ? 'self-end items-end' : 'self-start items-start'
+              className={`flex flex-col max-w-[88%] sm:max-w-[82%] min-w-0 ${msg.sender === 'user' ? 'self-end items-end' : 'self-start items-start'
                 }`}
             >
               <div
-                className={`p-3.5 rounded-2xl text-[12px] leading-relaxed whitespace-pre-line text-left shadow-md ${msg.sender === 'user'
+                className={`p-3 sm:p-3.5 rounded-2xl text-[12px] leading-relaxed whitespace-pre-line break-words text-left shadow-md max-w-full ${msg.sender === 'user'
                     ? 'bg-gold-gradient text-burgundy-dark font-semibold rounded-tr-none'
                     : 'bg-[#29050d] border border-gold/10 text-white rounded-tl-none'
                   }`}
@@ -1787,7 +1870,7 @@ export default function App() {
 
           {/* AI Typing Animation Bubble */}
           {isAiTyping && (
-            <div className="flex flex-col items-start self-start max-w-[82%]">
+            <div className="flex flex-col items-start self-start max-w-[88%] sm:max-w-[82%]">
               <div className="flex gap-1.5 items-center bg-[#29050d] border border-gold/10 p-4 rounded-2xl rounded-tl-none shadow-md">
                 <span className="w-1.5 h-1.5 bg-gold rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></span>
                 <span className="w-1.5 h-1.5 bg-gold rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></span>
@@ -1801,17 +1884,17 @@ export default function App() {
         </div>
 
         {/* Chat Input Form */}
-        <form onSubmit={handleChatbotSend} className="p-3 bg-[#120002] border-t border-gold/10 flex gap-2 items-center">
+        <form onSubmit={handleChatbotSend} className="flex-shrink-0 p-2.5 sm:p-3 bg-[#120002] border-t border-gold/10 flex gap-2 items-center">
           <input
             type="text"
             value={chatbotInput}
             onChange={(e) => setChatbotInput(e.target.value)}
             placeholder="Ask Bee Assistant a question..."
-            className="flex-grow text-xs p-3.5 border border-gold/15 bg-[#1a0206] text-white placeholder-white/40 rounded-xl focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold/20 transition-all duration-200"
+            className="flex-1 min-w-0 text-xs p-3 sm:p-3.5 border border-gold/15 bg-[#1a0206] text-white placeholder-white/40 rounded-xl focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold/20 transition-all duration-200"
           />
           <button
             type="submit"
-            className="w-[42px] h-[42px] bg-gold-gradient text-burgundy-dark flex justify-center items-center rounded-xl cursor-pointer hover:scale-105 transition-all duration-200 shadow-md font-bold"
+            className="flex-shrink-0 w-[42px] h-[42px] bg-gold-gradient text-burgundy-dark flex justify-center items-center rounded-xl cursor-pointer hover:scale-105 transition-all duration-200 shadow-md font-bold"
             aria-label="Send Message"
           >
             <Send className="w-4.5 h-4.5" />
@@ -1950,6 +2033,7 @@ export default function App() {
                 alt="Beever Academy Dubai Headquarters"
                 className="w-full h-[320px] sm:h-[420px] lg:h-[500px] object-cover rounded-xl transition-transform duration-700 ease-out hover:scale-105"
                 loading="lazy"
+                decoding="async"
                 width="800"
                 height="600"
               />
@@ -2563,6 +2647,7 @@ export default function App() {
                     alt={director.name}
                     className="w-full h-full object-cover object-top rounded-lg group-hover:scale-105 transition-transform duration-500 ease-out"
                     loading="lazy"
+                    decoding="async"
                   />
                 </div>
 
@@ -2662,6 +2747,7 @@ export default function App() {
                     alt={pillar.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
+                    decoding="async"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
                   <div className="absolute bottom-3 left-4 flex items-center gap-2 text-white">
@@ -2730,20 +2816,111 @@ export default function App() {
     ];
 
     const handleApplyClick = (jobTitle) => {
+      careerSubmittingRef.current = false;
+      setCareerFormStatus({ loading: false, error: '', handoff: null });
       setSelectedJob(jobTitle);
+    };
+
+    const closeCareerModal = () => {
+      if (careerSubmittingRef.current) return;
+      setSelectedJob(null);
+      setCareerFormStatus({ loading: false, error: '', handoff: null });
     };
 
     const handleCareerSubmit = (e) => {
       e.preventDefault();
-      setCareerFormStatus({ loading: true, submitted: false });
+      if (careerSubmittingRef.current) return;
 
-      setTimeout(() => {
-        setCareerFormStatus({ loading: false, submitted: true });
-        alert(`Application for ${selectedJob} submitted successfully. Our talent acquisition team will review your resume and contact you soon.`);
-        setSelectedJob(null);
-        setCareerFormStatus({ loading: false, submitted: false });
-        e.target.reset();
-      }, 1500);
+      const formEl = e.target;
+      const applName = (formEl.querySelector('#appl-name')?.value || '').trim();
+      const applEmail = (formEl.querySelector('#appl-email')?.value || '').trim();
+      const applResume = (formEl.querySelector('#appl-resume')?.value || '').trim();
+      const applMsg = (formEl.querySelector('#appl-msg')?.value || '').trim();
+
+      // Client-side validation with specific error messages
+      if (applName.length < 2) {
+        setCareerFormStatus({ loading: false, error: 'Please enter your full name (at least 2 characters).', handoff: null });
+        showFormPopup({ type: 'error', title: 'Submission failed', message: 'Please enter your full name.' });
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(applEmail)) {
+        setCareerFormStatus({ loading: false, error: 'Please enter a valid email address.', handoff: null });
+        showFormPopup({ type: 'error', title: 'Submission failed', message: 'Please enter a valid email address.' });
+        return;
+      }
+      let validResumeUrl = false;
+      try {
+        const parsed = new URL(applResume);
+        validResumeUrl = parsed.protocol === 'https:' || parsed.protocol === 'http:';
+      } catch {
+        validResumeUrl = false;
+      }
+      if (!validResumeUrl) {
+        setCareerFormStatus({ loading: false, error: 'Please enter a valid http:// or https:// resume or portfolio URL.', handoff: null });
+        showFormPopup({ type: 'error', title: 'Submission failed', message: 'Please provide a valid resume or portfolio URL starting with https://.' });
+        return;
+      }
+      if (applMsg.length < 10) {
+        setCareerFormStatus({ loading: false, error: 'Please write a short cover letter summary (at least 10 characters).', handoff: null });
+        showFormPopup({ type: 'error', title: 'Submission failed', message: 'Please include a brief cover letter summary.' });
+        return;
+      }
+
+      careerSubmittingRef.current = true;
+      setCareerFormStatus({ loading: true, error: '', handoff: null });
+
+      const subject = `Job Application: ${selectedJob} - ${applName}`;
+      const body = `Job Application - Beever Academy\n\nPosition: ${selectedJob}\nFull Name: ${applName}\nEmail: ${applEmail}\nResume / Portfolio: ${applResume}\n\nCover Letter Summary:\n${applMsg}`;
+      const mailtoUrl = `mailto:info@beeveracademy.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const whatsappMsg = `*Job Application - Beever Academy*\n\nPosition: ${selectedJob}\nName: ${applName}\nEmail: ${applEmail}\nResume: ${applResume}\n\nCover Letter:\n${applMsg}`;
+      const whatsappUrl = `https://wa.me/971507021275?text=${encodeURIComponent(whatsappMsg)}`;
+
+      try {
+        // Attempt opening default email app addressed to info@beeveracademy.com.
+        // Because this website has no backend/database server, we MUST NOT claim
+        // the application was delivered or stored automatically.
+        const mailLink = document.createElement('a');
+        mailLink.href = mailtoUrl;
+        mailLink.style.display = 'none';
+        document.body.appendChild(mailLink);
+        mailLink.click();
+        document.body.removeChild(mailLink);
+
+        setCareerFormStatus({
+          loading: false,
+          error: '',
+          handoff: {
+            applicant: applName,
+            email: applEmail,
+            job: selectedJob,
+            mailtoUrl,
+            whatsappUrl,
+            plainText: body
+          }
+        });
+      } catch {
+        setCareerFormStatus({
+          loading: false,
+          error: 'Could not launch your email client automatically. Please use the Email or WhatsApp links below to send your application.',
+          handoff: {
+            applicant: applName,
+            email: applEmail,
+            job: selectedJob,
+            mailtoUrl,
+            whatsappUrl,
+            plainText: body
+          }
+        });
+        showFormPopup({
+          type: 'error',
+          title: 'Submission failed',
+          message: 'Could not open your email app automatically. Please send your application using the Email or WhatsApp buttons.',
+          mailtoUrl,
+          whatsappUrl
+        });
+      } finally {
+        careerSubmittingRef.current = false;
+      }
     };
 
     return (
@@ -2805,17 +2982,19 @@ export default function App() {
 
         {/* Application Modal */}
         {selectedJob && (
-          <div className="fixed inset-0 bg-burgundy-dark/65 backdrop-blur-[6px] flex justify-center items-center z-[10000] px-4">
-            <div className="bg-white border border-gold/30 rounded-2xl w-full max-w-[550px] p-8 sm:p-10 shadow-2xl relative animate-grid-fade text-left text-charcoal">
+          <div className="fixed inset-0 bg-burgundy-dark/65 backdrop-blur-[6px] flex justify-center items-center z-[10000] px-4 py-6 overflow-y-auto">
+            <div className="bg-white border border-gold/30 rounded-2xl w-full max-w-[550px] p-6 sm:p-10 shadow-2xl relative animate-grid-fade text-left text-charcoal my-auto max-h-[calc(100dvh-3rem)] overflow-y-auto">
               <button
-                onClick={() => setSelectedJob(null)}
-                className="absolute top-6 right-6 text-burgundy/65 hover:text-burgundy transition-colors cursor-pointer"
+                type="button"
+                onClick={closeCareerModal}
+                disabled={careerFormStatus.loading}
+                className="absolute top-5 right-5 text-burgundy/65 hover:text-burgundy transition-colors cursor-pointer disabled:opacity-40"
                 aria-label="Close Modal"
               >
                 <X className="w-6 h-6" />
               </button>
 
-              <div className="mb-6">
+              <div className="mb-6 pr-8">
                 <span className="font-sans text-[10px] font-bold text-gold-dark uppercase tracking-widest block mb-1">
                   Job Application
                 </span>
@@ -2824,59 +3003,139 @@ export default function App() {
                 </h3>
               </div>
 
-              <form onSubmit={handleCareerSubmit} className="flex flex-col gap-5">
-                <div className="flex flex-col gap-1.5">
-                  <label htmlFor="appl-name" className="font-sans text-[10px] font-semibold uppercase tracking-wider text-burgundy-dark">Full Name</label>
-                  <input
-                    type="text"
-                    id="appl-name"
-                    placeholder="Enter your full name"
-                    required
-                    className="font-sans text-sm p-3.5 border border-burgundy/10 bg-white rounded-xl focus:outline-none focus:border-gold focus:ring-4 focus:ring-gold/15 transition-all duration-200"
-                  />
+              {careerFormStatus.error && (
+                <div role="alert" className="mb-5 p-4 rounded-xl bg-red-50 border border-red-300 text-red-900 flex items-start gap-2.5 text-xs">
+                  <AlertCircle className="w-4 h-4 text-red-600 flex-shrink-0 mt-0.5" />
+                  <div>
+                    <p className="font-bold">Submission failed</p>
+                    <p className="mt-0.5 leading-relaxed">{careerFormStatus.error}</p>
+                  </div>
                 </div>
+              )}
 
-                <div className="flex flex-col gap-1.5">
-                  <label htmlFor="appl-email" className="font-sans text-[10px] font-semibold uppercase tracking-wider text-burgundy-dark">Email Address</label>
-                  <input
-                    type="email"
-                    id="appl-email"
-                    placeholder="Enter your email address"
-                    required
-                    className="font-sans text-sm p-3.5 border border-burgundy/10 bg-white rounded-xl focus:outline-none focus:border-gold focus:ring-4 focus:ring-gold/15 transition-all duration-200"
-                  />
+              {careerFormStatus.handoff ? (
+                <div className="flex flex-col gap-4">
+                  <div className="p-4 sm:p-5 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 text-xs leading-relaxed">
+                    <p className="font-bold text-sm text-burgundy mb-1.5">Action required to send your application</p>
+                    <p>
+                      This website does not currently have a backend server or file-storage database connected, so your application has <strong>not been automatically sent or stored</strong> yet.
+                    </p>
+                    <p className="mt-2">
+                      We have prepared a draft addressed to <strong>info@beeveracademy.com</strong> for <strong>{careerFormStatus.handoff.applicant}</strong>. Please press <strong>Send</strong> in your email app (and attach your PDF resume if needed), or send it via WhatsApp below.
+                    </p>
+                  </div>
+
+                  <div className="flex flex-col sm:flex-row gap-3">
+                    <a
+                      href={careerFormStatus.handoff.mailtoUrl}
+                      className="flex-1 inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-burgundy hover:bg-burgundy-light text-white text-xs font-bold uppercase tracking-wider transition-colors"
+                    >
+                      <Mail className="w-4 h-4" /> Open Email App
+                    </a>
+                    <a
+                      href={careerFormStatus.handoff.whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-white text-xs font-bold uppercase tracking-wider transition-colors"
+                    >
+                      <MessageSquare className="w-4 h-4" /> Send via WhatsApp
+                    </a>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-3 pt-2 border-t border-burgundy/10">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        navigator.clipboard?.writeText(careerFormStatus.handoff.plainText).then(() => {
+                          showFormPopup({
+                            type: 'success',
+                            title: 'Application details copied',
+                            message: 'Paste them into your email to info@beeveracademy.com and attach your resume.'
+                          });
+                        }).catch(() => {
+                          showFormPopup({
+                            type: 'error',
+                            title: 'Copy failed',
+                            message: 'Please use the Open Email App or Send via WhatsApp button.'
+                          });
+                        });
+                      }}
+                      className="text-xs font-semibold text-burgundy hover:text-gold-dark underline cursor-pointer bg-transparent border-none p-0"
+                    >
+                      Copy application text
+                    </button>
+                    <button
+                      type="button"
+                      onClick={closeCareerModal}
+                      className="text-xs font-semibold text-text-secondary hover:text-burgundy cursor-pointer bg-transparent border-none p-0"
+                    >
+                      Close
+                    </button>
+                  </div>
                 </div>
+              ) : (
+                <form onSubmit={handleCareerSubmit} noValidate className="flex flex-col gap-5">
+                  <div className="flex flex-col gap-1.5">
+                    <label htmlFor="appl-name" className="font-sans text-[10px] font-semibold uppercase tracking-wider text-burgundy-dark">Full Name</label>
+                    <input
+                      type="text"
+                      id="appl-name"
+                      placeholder="Enter your full name"
+                      required
+                      disabled={careerFormStatus.loading}
+                      className="font-sans text-sm p-3.5 border border-burgundy/10 bg-white rounded-xl focus:outline-none focus:border-gold focus:ring-4 focus:ring-gold/15 transition-all duration-200 disabled:opacity-60"
+                    />
+                  </div>
 
-                <div className="flex flex-col gap-1.5">
-                  <label htmlFor="appl-resume" className="font-sans text-[10px] font-semibold uppercase tracking-wider text-burgundy-dark">Resume / Portfolio Link</label>
-                  <input
-                    type="url"
-                    id="appl-resume"
-                    placeholder="https://linkedin.com/in/username or drive link"
-                    required
-                    className="font-sans text-sm p-3.5 border border-burgundy/10 bg-white rounded-xl focus:outline-none focus:border-gold focus:ring-4 focus:ring-gold/15 transition-all duration-200"
-                  />
-                </div>
+                  <div className="flex flex-col gap-1.5">
+                    <label htmlFor="appl-email" className="font-sans text-[10px] font-semibold uppercase tracking-wider text-burgundy-dark">Email Address</label>
+                    <input
+                      type="email"
+                      id="appl-email"
+                      placeholder="Enter your email address"
+                      required
+                      disabled={careerFormStatus.loading}
+                      className="font-sans text-sm p-3.5 border border-burgundy/10 bg-white rounded-xl focus:outline-none focus:border-gold focus:ring-4 focus:ring-gold/15 transition-all duration-200 disabled:opacity-60"
+                    />
+                  </div>
 
-                <div className="flex flex-col gap-1.5">
-                  <label htmlFor="appl-msg" className="font-sans text-[10px] font-semibold uppercase tracking-wider text-burgundy-dark">Cover Letter Summary</label>
-                  <textarea
-                    id="appl-msg"
-                    rows="4"
-                    placeholder="Tell us why you are a great fit for Beever Academy..."
-                    required
-                    className="font-sans text-sm p-3.5 border border-burgundy/10 bg-white rounded-xl focus:outline-none focus:border-gold focus:ring-4 focus:ring-gold/15 transition-all duration-200"
-                  ></textarea>
-                </div>
+                  <div className="flex flex-col gap-1.5">
+                    <label htmlFor="appl-resume" className="font-sans text-[10px] font-semibold uppercase tracking-wider text-burgundy-dark">Resume / Portfolio Link</label>
+                    <input
+                      type="url"
+                      id="appl-resume"
+                      placeholder="https://linkedin.com/in/username or drive link"
+                      required
+                      disabled={careerFormStatus.loading}
+                      className="font-sans text-sm p-3.5 border border-burgundy/10 bg-white rounded-xl focus:outline-none focus:border-gold focus:ring-4 focus:ring-gold/15 transition-all duration-200 disabled:opacity-60"
+                    />
+                  </div>
 
-                <button
-                  type="submit"
-                  disabled={careerFormStatus.loading}
-                  className="btn btn-burgundy bg-burgundy hover:bg-burgundy-light text-white font-bold uppercase tracking-widest py-4 w-full cursor-pointer rounded-xl disabled:opacity-75 hover:-translate-y-[2px] shadow-sm hover:shadow-md transition-all duration-300 text-xs mt-2"
-                >
-                  {careerFormStatus.loading ? 'SUBMITTING APPLICATION...' : 'SUBMIT APPLICATION'}
-                </button>
-              </form>
+                  <div className="flex flex-col gap-1.5">
+                    <label htmlFor="appl-msg" className="font-sans text-[10px] font-semibold uppercase tracking-wider text-burgundy-dark">Cover Letter Summary</label>
+                    <textarea
+                      id="appl-msg"
+                      rows="4"
+                      placeholder="Tell us why you are a great fit for Beever Academy..."
+                      required
+                      disabled={careerFormStatus.loading}
+                      className="font-sans text-sm p-3.5 border border-burgundy/10 bg-white rounded-xl focus:outline-none focus:border-gold focus:ring-4 focus:ring-gold/15 transition-all duration-200 disabled:opacity-60"
+                    ></textarea>
+                  </div>
+
+                  <p className="text-[11px] text-text-secondary leading-relaxed -mt-1">
+                    Note: Submitting prepares an email draft to <strong>info@beeveracademy.com</strong> (and a WhatsApp option for <strong>+971 50 702 1275</strong>) because this site does not store uploads on a server.
+                  </p>
+
+                  <button
+                    type="submit"
+                    disabled={careerFormStatus.loading}
+                    className="btn btn-burgundy bg-burgundy hover:bg-burgundy-light text-white font-bold uppercase tracking-widest py-4 w-full cursor-pointer rounded-xl disabled:opacity-75 disabled:cursor-not-allowed hover:-translate-y-[2px] shadow-sm hover:shadow-md transition-all duration-300 text-xs mt-1"
+                  >
+                    {careerFormStatus.loading ? 'PREPARING APPLICATION...' : 'PREPARE & SEND APPLICATION'}
+                  </button>
+                </form>
+              )}
             </div>
           </div>
         )}
@@ -2932,6 +3191,8 @@ export default function App() {
                     <img
                       src={test.img}
                       alt={test.name}
+                      loading="lazy"
+                      decoding="async"
                       className="w-14 h-14 rounded-full object-cover border-2 border-gold shadow-sm"
                     />
                     <div className="text-left">
@@ -3007,20 +3268,72 @@ export default function App() {
               </h3>
 
               {formStatus.submitted && (
-                <div className="bg-[#e6fffa] border border-[#319795] text-[#234e52] p-5 rounded-xl flex flex-col gap-2 mb-8 animate-chatbot-slide text-left">
+                <div className="bg-[#e6fffa] border border-[#319795] text-[#234e52] p-5 rounded-xl flex flex-col gap-3 mb-8 animate-chatbot-slide text-left">
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-5 h-5 text-[#319795]" />
-                    <span className="font-bold text-sm">Enquiry Submitted & WhatsApp Opened!</span>
+                    <CheckCircle2 className="w-5 h-5 text-[#319795] flex-shrink-0" />
+                    <span className="font-bold text-sm">Form submitted successfully</span>
                   </div>
                   <p className="text-xs leading-relaxed">
-                    Thank you for reaching out! Your enquiry details have been redirected to our official WhatsApp (+971 50 702 1275), and <strong>Bee Assistant</strong> has been launched below to guide you simultaneously.
+                    Thank you for reaching out! Your enquiry has been redirected to our official WhatsApp (<strong>+971 50 702 1275</strong>), and <strong>Bee Assistant</strong> is open below to assist you.
                   </p>
-                  <button
-                    onClick={() => setFormStatus(prev => ({ ...prev, submitted: false }))}
-                    className="text-xs text-[#319795] hover:text-[#234e52] font-semibold underline self-start cursor-pointer border-none bg-transparent p-0"
-                  >
-                    Send another enquiry
-                  </button>
+                  <div className="flex flex-wrap gap-3 items-center pt-1">
+                    {formStatus.whatsappUrl && (
+                      <a
+                        href={formStatus.whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-[11px] font-bold text-white bg-[#25D366] hover:bg-[#20ba5a] px-3 py-1.5 rounded-lg transition-colors"
+                      >
+                        <MessageSquare className="w-3.5 h-3.5" /> Open WhatsApp
+                      </a>
+                    )}
+                    {formStatus.mailtoUrl && (
+                      <a
+                        href={formStatus.mailtoUrl}
+                        className="inline-flex items-center gap-1.5 text-[11px] font-bold text-white bg-burgundy hover:bg-burgundy-light px-3 py-1.5 rounded-lg transition-colors"
+                      >
+                        <Mail className="w-3.5 h-3.5" /> Send via Email
+                      </a>
+                    )}
+                    <button
+                      onClick={() => setFormStatus({ loading: false, submitted: false, error: '', whatsappUrl: '', mailtoUrl: '' })}
+                      className="text-xs text-[#319795] hover:text-[#234e52] font-semibold underline cursor-pointer border-none bg-transparent p-0"
+                    >
+                      Send another enquiry
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {formStatus.error && (
+                <div className="bg-red-50 border border-red-300 text-red-900 p-5 rounded-xl flex flex-col gap-3 mb-8 animate-chatbot-slide text-left">
+                  <div className="flex items-center gap-2">
+                    <AlertCircle className="w-5 h-5 text-red-600 flex-shrink-0" />
+                    <span className="font-bold text-sm">Submission failed</span>
+                  </div>
+                  <p className="text-xs leading-relaxed">{formStatus.error}</p>
+                  {(formStatus.whatsappUrl || formStatus.mailtoUrl) && (
+                    <div className="flex flex-wrap gap-3 items-center pt-1">
+                      {formStatus.whatsappUrl && (
+                        <a
+                          href={formStatus.whatsappUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-[11px] font-bold text-white bg-[#25D366] hover:bg-[#20ba5a] px-3 py-1.5 rounded-lg transition-colors"
+                        >
+                          <MessageSquare className="w-3.5 h-3.5" /> Open WhatsApp
+                        </a>
+                      )}
+                      {formStatus.mailtoUrl && (
+                        <a
+                          href={formStatus.mailtoUrl}
+                          className="inline-flex items-center gap-1.5 text-[11px] font-bold text-white bg-burgundy hover:bg-burgundy-light px-3 py-1.5 rounded-lg transition-colors"
+                        >
+                          <Mail className="w-3.5 h-3.5" /> Send via Email
+                        </a>
+                      )}
+                    </div>
+                  )}
                 </div>
               )}
             </div>
@@ -3309,7 +3622,7 @@ export default function App() {
             <a href="#home" className="flex items-center gap-3">
               {/* Logo used here */}
               <div className="gold-glass-logo-frame w-[64px] h-[64px] flex-shrink-0">
-                <img src={logo} alt="Beever Academy Logo" className="w-full h-full object-contain" />
+                <img src={logo} alt="Beever Academy Logo" loading="lazy" decoding="async" className="w-full h-full object-contain" />
               </div>
               <span className="font-serif text-white text-[15px] sm:text-base font-semibold tracking-wider leading-snug max-w-[280px]">
                 Beever Professional and Management Development Training LLC
@@ -3436,6 +3749,63 @@ export default function App() {
           </div>
         </div>
       </footer>
+      {formPopup && (
+        <div
+          role="alert"
+          aria-live="assertive"
+          className={`fixed top-24 left-1/2 -translate-x-1/2 z-[10050] w-[calc(100%-2rem)] max-w-[440px] rounded-2xl p-4 sm:p-5 shadow-2xl border backdrop-blur-md animate-chatbot-slide ${
+            formPopup.type === 'success'
+              ? 'bg-[#1a0206]/95 border-gold/60 text-white shadow-[0_12px_35px_rgba(0,0,0,0.45)]'
+              : 'bg-[#2a060b]/95 border-red-400/70 text-white shadow-[0_12px_35px_rgba(0,0,0,0.5)]'
+          }`}
+        >
+          <div className="flex items-start gap-3 text-left">
+            {formPopup.type === 'success' ? (
+              <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
+            ) : (
+              <AlertCircle className="w-5 h-5 text-red-400 flex-shrink-0 mt-0.5" />
+            )}
+            <div className="flex-1 min-w-0">
+              <p className={`font-serif text-base font-bold tracking-wide ${formPopup.type === 'success' ? 'text-gold-light' : 'text-red-300'}`}>
+                {formPopup.title}
+              </p>
+              <p className="text-xs text-white/80 leading-relaxed mt-1">
+                {formPopup.message}
+              </p>
+              {(formPopup.whatsappUrl || formPopup.mailtoUrl) && (
+                <div className="flex flex-wrap gap-2 mt-3">
+                  {formPopup.whatsappUrl && (
+                    <a
+                      href={formPopup.whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider bg-[#25D366] hover:bg-[#20ba5a] text-white px-3 py-1.5 rounded-lg transition-colors"
+                    >
+                      <MessageSquare className="w-3.5 h-3.5" /> WhatsApp
+                    </a>
+                  )}
+                  {formPopup.mailtoUrl && (
+                    <a
+                      href={formPopup.mailtoUrl}
+                      className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider gold-gradient-bg text-burgundy-dark px-3 py-1.5 rounded-lg hover:brightness-110 transition-all"
+                    >
+                      <Mail className="w-3.5 h-3.5" /> Email
+                    </a>
+                  )}
+                </div>
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={() => setFormPopup(null)}
+              aria-label="Close notification"
+              className="text-white/60 hover:text-white transition-colors cursor-pointer flex-shrink-0"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      )}
       {renderChatbot()}
       {/* Floating Action Buttons: Bee Assistant & WhatsApp Stacked Vertically */}
       <div className="fixed bottom-6 right-6 z-[900] flex flex-col items-end gap-3.5">
