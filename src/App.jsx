@@ -3174,18 +3174,18 @@ export default function App() {
             <div className="gold-glass-logo-frame w-[54px] h-[54px] sm:w-[62px] sm:h-[62px] flex-shrink-0">
               <img src={logo} alt="Beever Academy Logo" className="w-full h-full object-contain" />
             </div>
-            <span className="font-serif text-2xl sm:text-3xl md:text-4xl font-semibold tracking-wider transition-colors duration-300 text-white">
+            <span className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-2xl xl:text-3xl 2xl:text-4xl font-semibold tracking-wider transition-colors duration-300 text-white whitespace-nowrap">
               BEEVER <span className="text-gold">ACADEMY</span>
             </span>
           </a>
 
           {/* Desktop Nav */}
-          <ul className="hidden lg:flex gap-7">
+          <ul className="hidden lg:flex items-center gap-4 xl:gap-6">
             {['home', 'about', 'programs', 'mentors', 'blog', 'careers', 'contact'].map(sec => (
               <li key={sec}>
                 <a
                   href={`#${sec}`}
-                  className={`font-sans text-sm uppercase tracking-wider font-bold transition-all duration-200 relative py-2 ${activeNavSection === sec
+                  className={`font-sans text-xs xl:text-sm uppercase tracking-wider font-bold transition-all duration-200 relative py-2 whitespace-nowrap ${activeNavSection === sec
                       ? 'text-gold-light after:w-full'
                       : 'text-white/80 hover:text-gold-light after:w-0'
                     } after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-[1px] after:bg-gold hover:after:w-full after:transition-all after:duration-300`}
@@ -3194,6 +3194,20 @@ export default function App() {
                 </a>
               </li>
             ))}
+            <li>
+              <a
+                href="https://ai.beeveracademy.com"
+                className="gold-gradient-bg inline-flex items-center gap-2 px-3.5 xl:px-5 py-2 xl:py-2.5 rounded-full text-charcoal font-sans text-[11px] xl:text-xs uppercase font-bold tracking-wider whitespace-nowrap shadow-md hover:brightness-110 hover:scale-[1.03] hover:shadow-[0_0_20px_rgba(201,162,77,0.45)] transition-all duration-300"
+              >
+                <img
+                  src={logo}
+                  alt=""
+                  aria-hidden="true"
+                  className="w-5 h-5 object-contain opacity-65 brightness-75 contrast-125"
+                />
+                <span>AI &amp; WEB-3 ACADEMY</span>
+              </a>
+            </li>
           </ul>
 
           <div className="flex items-center gap-6">
@@ -3242,6 +3256,20 @@ export default function App() {
                 </a>
               </li>
             ))}
+            <li onClick={() => setMobileMenuOpen(false)} className="pt-2">
+              <a
+                href="https://ai.beeveracademy.com"
+                className="gold-gradient-bg inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full text-charcoal font-sans text-sm sm:text-base uppercase font-bold tracking-wider whitespace-nowrap shadow-lg hover:brightness-110 hover:scale-[1.03] transition-all duration-300"
+              >
+                <img
+                  src={logo}
+                  alt=""
+                  aria-hidden="true"
+                  className="w-6 h-6 sm:w-7 sm:h-7 object-contain opacity-55 brightness-75 contrast-125"
+                />
+                <span>AI &amp; WEB-3 ACADEMY</span>
+              </a>
+            </li>
             <li onClick={() => setMobileMenuOpen(false)} className="mt-6 flex flex-col items-center gap-2">
               <a href="tel:+97148923151" className="flex items-center gap-2 font-serif text-gold-light text-2xl tracking-wide font-bold">
                 <Phone className="w-6 h-6 text-gold/80" />
