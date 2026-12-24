@@ -6,7 +6,7 @@ import {
   Users, Globe,
   Monitor, ChevronLeft, ChevronRight,
   MapPin, Phone, Mail, Facebook, Instagram, Linkedin, Youtube,
-  Quote, Sparkles, Menu, X, ArrowRight, CheckCircle2,
+  Quote, Sparkles, X, ArrowRight, CheckCircle2,
   Star, TrendingUp, Clock, MessageSquare, Send,
   ShieldCheck, BookOpen, Target, Award, Compass
 } from 'lucide-react';
@@ -664,44 +664,26 @@ function CursorSparkleTrail() {
 }
 
 // ==========================================
-// CINEMATIC GLOBAL NETWORK CANVAS COMPONENT
-// ==========================================
-// ==========================================
 // GLOBALLY ACCESSIBLE LOCATIONS ARRAY
 // ==========================================
 const LOCATIONS = [
   {
     id: "dubai",
-    name: "Dubai",
-    partnerName: "Beever Professional And Management Development Training LLC",
     flag: "🇦🇪",
-    country: "United Arab Emirates",
-    regText: "Approved and permitted by KHDA",
     x: 588,
     y: 210,
     color: "#ffffff", // White
-    labelX: 820,
-    labelY: 70,
-    side: "right",
     mapLabel: "Dubai",
     dx: 0,
     dy: 18,
     anchor: "middle"
   },
-
   {
     id: "uk",
-    name: "United Kingdom",
-    partnerName: "Beever Capital Partners UK Ltd",
     flag: "🇬🇧",
-    country: "United Kingdom",
-    regText: "FCA Registered No. 492315",
     x: 465,
     y: 105,
     color: "#7E1C2C", // Burgundy
-    labelX: 80,
-    labelY: 175,
-    side: "left",
     mapLabel: "UK",
     dx: -16,
     dy: -6,
@@ -709,17 +691,10 @@ const LOCATIONS = [
   },
   {
     id: "netherlands",
-    name: "Netherlands",
-    partnerName: "Beever Quantitative Trading BV",
     flag: "🇳🇱",
-    country: "Netherlands",
-    regText: "AFM Supervised & DNB Registered",
     x: 480,
     y: 92,
     color: "#7E1C2C", // Burgundy
-    labelX: 80,
-    labelY: 280,
-    side: "left",
     mapLabel: "Netherlands",
     dx: 16,
     dy: -8,
@@ -727,17 +702,10 @@ const LOCATIONS = [
   },
   {
     id: "switzerland",
-    name: "Switzerland",
-    partnerName: "Beever Wealth Management AG",
     flag: "🇨🇭",
-    country: "Switzerland",
-    regText: "FINMA Regulated License",
     x: 490,
     y: 114,
     color: "#7E1C2C", // Burgundy
-    labelX: 80,
-    labelY: 385,
-    side: "left",
     mapLabel: "Switzerland",
     dx: 16,
     dy: 10,
@@ -745,17 +713,10 @@ const LOCATIONS = [
   },
   {
     id: "india",
-    name: "India",
-    partnerName: "Beever Academy India Pvt Ltd",
     flag: "🇮🇳",
-    country: "India",
-    regText: "SEBI Registered RIA Advisor",
     x: 662,
     y: 198,
     color: "#7E1C2C", // Burgundy
-    labelX: 820,
-    labelY: 175,
-    side: "right",
     mapLabel: "India",
     dx: 16,
     dy: 4,
@@ -763,17 +724,10 @@ const LOCATIONS = [
   },
   {
     id: "singapore",
-    name: "Singapore",
-    partnerName: "Beever Asia-Pacific Pte Ltd",
     flag: "🇸🇬",
-    country: "Singapore",
-    regText: "MAS CMS Licensed Office",
     x: 758,
     y: 252,
     color: "#7E1C2C", // Burgundy
-    labelX: 820,
-    labelY: 280,
-    side: "right",
     mapLabel: "Singapore",
     dx: 0,
     dy: 18,
@@ -781,17 +735,10 @@ const LOCATIONS = [
   },
   {
     id: "malaysia",
-    name: "Malaysia",
-    partnerName: "Beever Labuan Partners Ltd",
     flag: "🇲🇾",
-    country: "Malaysia",
-    regText: "LFSA Labuan Licensed Broker",
     x: 750,
     y: 236,
     color: "#7E1C2C", // Burgundy
-    labelX: 820,
-    labelY: 385,
-    side: "right",
     mapLabel: "Malaysia",
     dx: 16,
     dy: 4,
@@ -1027,7 +974,6 @@ function GlobalPresenceDashboard({ hoveredLocationId, setHoveredLocationId }) {
 
   const getPulseDuration = (id) => {
     switch (id) {
-      case "usa": return "5.5s";
       case "uk": return "3.8s";
       case "netherlands": return "4.6s";
       case "switzerland": return "4.2s";
@@ -1152,7 +1098,7 @@ function GlobalPresenceDashboard({ hoveredLocationId, setHoveredLocationId }) {
 
 
         {/* Location Markers */}
-        {LOCATIONS.map((loc, i) => {
+        {LOCATIONS.map((loc) => {
           const isHighlighted = hoveredLocationId === loc.id;
           const isAnyHovered = hoveredLocationId !== null;
           
@@ -1258,735 +1204,11 @@ function GlobalPresenceDashboard({ hoveredLocationId, setHoveredLocationId }) {
 }
 
 
-// ==========================================
-// CINEMATIC ADMISSIONS BACKGROUND PARTICLES
-// ==========================================
-function AdmissionsBackgroundParticles() {
-  const canvasRef = useRef(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const ctx = canvas.getContext('2d');
-    let animationFrameId;
-
-    let particles = [];
-    const particleCount = 45;
-
-    const resizeCanvas = () => {
-      canvas.width = canvas.parentElement.clientWidth || window.innerWidth;
-      canvas.height = canvas.parentElement.clientHeight || 800;
-    };
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
-
-    // Create particles
-    for (let i = 0; i < particleCount; i++) {
-      particles.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        size: Math.random() * 1.8 + 0.6,
-        speedY: -(Math.random() * 0.22 + 0.05),
-        speedX: (Math.random() - 0.5) * 0.12,
-        opacity: Math.random() * 0.6 + 0.15,
-        color: Math.random() > 0.4 ? 'rgba(201, 162, 77, 0.45)' : 'rgba(126, 28, 44, 0.35)'
-      });
-    }
-
-    const animate = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      particles.forEach(p => {
-        p.y += p.speedY;
-        p.x += p.speedX;
-
-        // Wrap around borders
-        if (p.y < 0) {
-          p.y = canvas.height;
-          p.x = Math.random() * canvas.width;
-        }
-        if (p.x < 0 || p.x > canvas.width) {
-          p.speedX = -p.speedX;
-        }
-
-        ctx.save();
-        ctx.fillStyle = p.color;
-        ctx.shadowBlur = 3;
-        ctx.shadowColor = p.color;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      });
-
-      animationFrameId = requestAnimationFrame(animate);
-    };
-
-    animate();
-
-    return () => {
-      window.removeEventListener('resize', resizeCanvas);
-      cancelAnimationFrame(animationFrameId);
-    };
-  }, []);
-
-  return (
-    <canvas
-      ref={canvasRef}
-      className="absolute inset-0 w-full h-full pointer-events-none z-0 opacity-70"
-    />
-  );
-}
-
-// ==========================================
-// PREMIUM INTERACTIVE TRADING TERMINAL COMPONENT
-// ==========================================
-function PremiumTradingTerminal() {
-  const [candles, setCandles] = useState([]);
-  const [ticker, setTicker] = useState({
-    symbol: "BEEV/USD",
-    price: 75420.50,
-    change: 1.24,
-    high: 75850.00,
-    low: 74900.00,
-    volume: 245820,
-    spread: 0.02,
-    session: "DUBAI LIVE"
-  });
-
-  // Crosshair coordinate state
-  const [crosshair, setCrosshair] = useState({ x: null, y: null, active: false, price: null, time: null });
-
-  // Execution flashes state
-  const [executions, setExecutions] = useState([]);
-
-  // Generate initial candle dataset
-  useEffect(() => {
-    let currentPrice = 75100;
-    const initialCandles = [];
-    const now = new Date();
-
-    for (let i = 24; i >= 0; i--) {
-      const candleTime = new Date(now.getTime() - i * 60000);
-      const timeStr = `${String(candleTime.getHours()).padStart(2, '0')}:${String(candleTime.getMinutes()).padStart(2, '0')}:${String(candleTime.getSeconds()).padStart(2, '0')}`;
-
-      const openPrice = currentPrice;
-      const change = (Math.random() - 0.47) * 220; // slight positive drift
-      const closePrice = openPrice + change;
-      const highPrice = Math.max(openPrice, closePrice) + Math.random() * 80;
-      const lowPrice = Math.min(openPrice, closePrice) - Math.random() * 80;
-      const volumeVal = Math.floor(Math.random() * 600) + 150;
-
-      // Random Buy/Sell markers on historical candles
-      let markerType = null;
-      if (i > 2 && Math.random() < 0.12) {
-        markerType = Math.random() > 0.5 ? 'buy' : 'sell';
-      }
-
-      initialCandles.push({
-        time: timeStr,
-        open: openPrice,
-        close: closePrice,
-        high: highPrice,
-        low: lowPrice,
-        volume: volumeVal,
-        marker: markerType
-      });
-
-      currentPrice = closePrice;
-    }
-
-    setCandles(initialCandles);
-    setTicker(prev => ({
-      ...prev,
-      price: currentPrice,
-      high: Math.max(...initialCandles.map(c => c.high)),
-      low: Math.min(...initialCandles.map(c => c.low))
-    }));
-  }, []);
-
-  // Update simulator logic: ticks and new candles
-  useEffect(() => {
-    if (candles.length === 0) return;
-
-    // 1. Gentle tick fluctuation interval (every 200ms)
-    const tickInterval = setInterval(() => {
-      setCandles(prevCandles => {
-        if (prevCandles.length === 0) return prevCandles;
-
-        const nextCandles = [...prevCandles];
-        const latestIdx = nextCandles.length - 1;
-        const current = nextCandles[latestIdx];
-
-        // Fluctuate close price
-        const priceTick = (Math.random() - 0.5) * 35;
-        const newClose = current.close + priceTick;
-        const newHigh = Math.max(current.high, newClose);
-        const newLow = Math.min(current.low, newClose);
-        const newVol = current.volume + Math.floor(Math.random() * 8);
-
-        nextCandles[latestIdx] = {
-          ...current,
-          close: newClose,
-          high: newHigh,
-          low: newLow,
-          volume: newVol
-        };
-
-        // Update ticker values
-        const firstOpen = nextCandles[0].open;
-        const percentageChange = ((newClose - firstOpen) / firstOpen) * 100;
-
-        setTicker(prev => ({
-          ...prev,
-          price: newClose,
-          change: percentageChange,
-          high: Math.max(prev.high, newHigh),
-          low: Math.min(prev.low, newLow),
-          volume: prev.volume + Math.floor(Math.random() * 4)
-        }));
-
-        return nextCandles;
-      });
-    }, 200);
-
-    // 2. New Candle interval (every 4000ms)
-    const candleInterval = setInterval(() => {
-      setCandles(prevCandles => {
-        if (prevCandles.length === 0) return prevCandles;
-
-        const nextCandles = [...prevCandles];
-        const lastCandle = nextCandles[nextCandles.length - 1];
-
-        // Format timestamp
-        const now = new Date();
-        const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
-
-        // Randomly place a buy/sell execution flash on the chart
-        const rand = Math.random();
-        let marker = null;
-        if (rand < 0.25) {
-          const type = Math.random() > 0.5 ? 'buy' : 'sell';
-          marker = type;
-
-          // Add active trade execution flash
-          const price = lastCandle.close;
-          const newExecution = {
-            id: Date.now() + '-' + Math.random(),
-            x: 50 + 24 * 34.4 + 17.2, // latest candle X pos
-            price: price,
-            type: type,
-            amount: type === 'buy' ? `+100 BEEV` : `-100 BEEV`
-          };
-          setExecutions(prev => [...prev, newExecution]);
-          // Clean up execution after 1 second
-          setTimeout(() => {
-            setExecutions(prev => prev.filter(e => e.id !== newExecution.id));
-          }, 1000);
-        }
-
-        const newCandle = {
-          time: timeStr,
-          open: lastCandle.close,
-          close: lastCandle.close,
-          high: lastCandle.close,
-          low: lastCandle.close,
-          volume: Math.floor(Math.random() * 200) + 50,
-          marker: marker
-        };
-
-        nextCandles.push(newCandle);
-
-        // Shift out oldest candle to pan chart left
-        if (nextCandles.length > 25) {
-          nextCandles.shift();
-        }
-
-        return nextCandles;
-      });
-    }, 4000);
-
-    return () => {
-      clearInterval(tickInterval);
-      clearInterval(candleInterval);
-    };
-  }, [candles.length]);
-
-  // Dimension helpers for coordinate mapping
-  // viewBox="0 0 1000 450"
-  // Left: 50, Right: 910, Width: 860
-  // Top: 40, Bottom: 360, Height: 320
-  const CHART_LEFT = 50;
-  const CHART_RIGHT = 910;
-  const CHART_TOP = 40;
-  const CHART_BOTTOM = 360;
-  const CHART_WIDTH = CHART_RIGHT - CHART_LEFT;
-  const CHART_HEIGHT = CHART_BOTTOM - CHART_TOP;
-  const TOTAL_CANDLES = 25;
-  const CANDLE_SPACING = CHART_WIDTH / TOTAL_CANDLES; // 860 / 25 = 34.4
-
-  const getX = (index) => CHART_LEFT + index * CANDLE_SPACING + (CANDLE_SPACING / 2);
-
-  // Price boundary mapping
-  const prices = candles.flatMap(c => [c.high, c.low]);
-  const minPrice = prices.length ? Math.min(...prices) * 0.999 : 74000;
-  const maxPrice = prices.length ? Math.max(...prices) * 1.001 : 76500;
-  const priceRange = maxPrice - minPrice;
-
-  const getY = (price) => {
-    if (priceRange === 0) return CHART_TOP + CHART_HEIGHT / 2;
-    return CHART_BOTTOM - ((price - minPrice) / priceRange) * CHART_HEIGHT;
-  };
-
-  // Map Y to Price for crosshair tooltip
-  const getPriceFromY = (y) => {
-    return minPrice + ((CHART_BOTTOM - y) / CHART_HEIGHT) * priceRange;
-  };
-
-  // Map X to Candle for crosshair tooltip
-  const getCandleFromX = (x) => {
-    const adjustedX = x - CHART_LEFT;
-    const idx = Math.floor(adjustedX / CANDLE_SPACING);
-    if (idx >= 0 && idx < candles.length) {
-      return candles[idx];
-    }
-    return null;
-  };
-
-  // Indicators calculations
-  const calculateEMA = (data, period = 9) => {
-    const k = 2 / (period + 1);
-    let emaVal = [];
-    if (data.length === 0) return emaVal;
-    let current = data[0].close;
-    emaVal.push(current);
-    for (let i = 1; i < data.length; i++) {
-      current = data[i].close * k + current * (1 - k);
-      emaVal.push(current);
-    }
-    return emaVal;
-  };
-
-  const calculateVWAP = (data) => {
-    let vwapVal = [];
-    let cumPriceVol = 0;
-    let cumVol = 0;
-    for (let i = 0; i < data.length; i++) {
-      const typical = (data[i].high + data[i].low + data[i].close) / 3;
-      cumPriceVol += typical * data[i].volume;
-      cumVol += data[i].volume;
-      vwapVal.push(cumVol > 0 ? cumPriceVol / cumVol : typical);
-    }
-    return vwapVal;
-  };
-
-  const emaValues = calculateEMA(candles, 9);
-  const vwapValues = calculateVWAP(candles);
-
-  // Generate lines SVG paths
-  const makeLinePath = (values) => {
-    if (candles.length < 2 || values.length < 2) return "";
-    return values.map((val, i) => `${i === 0 ? 'M' : 'L'} ${getX(i)} ${getY(val)}`).join(" ");
-  };
-
-  const emaPath = makeLinePath(emaValues);
-  const vwapPath = makeLinePath(vwapValues);
-
-  // Handle Mouse Events for Crosshair
-  const handleMouseMove = (e) => {
-    const svg = e.currentTarget;
-    const rect = svg.getBoundingClientRect();
-
-    // Scale client coordinate to SVG viewBox
-    const clientX = e.clientX - rect.left;
-    const clientY = e.clientY - rect.top;
-
-    const svgX = (clientX / rect.width) * 1000;
-    const svgY = (clientY / rect.height) * 450;
-
-    // Constraints to main chart canvas
-    if (svgX >= CHART_LEFT && svgX <= CHART_RIGHT && svgY >= CHART_TOP && svgY <= CHART_BOTTOM) {
-      const activeCandle = getCandleFromX(svgX);
-      const hoveredPrice = getPriceFromY(svgY);
-
-      setCrosshair({
-        x: svgX,
-        y: svgY,
-        active: true,
-        price: hoveredPrice,
-        time: activeCandle ? activeCandle.time : null
-      });
-    } else {
-      setCrosshair(prev => ({ ...prev, active: false }));
-    }
-  };
-
-  const handleMouseLeave = () => {
-    setCrosshair(prev => ({ ...prev, active: false }));
-  };
-
-  // Format volume bar scale
-  const volumes = candles.map(c => c.volume);
-  const maxVolume = volumes.length ? Math.max(...volumes) : 100;
-
-  // Bullish/Bearish class details
-  const isUpSession = ticker.change >= 0;
-
-  return (
-    <div className="w-full flex flex-col bg-[#080102] text-white select-none font-sans leading-none relative">
-
-      {/* Tickers Tape/Data Header */}
-      <div className="bg-[#0e0204] border-b border-gold/15 py-3 px-6 flex flex-wrap items-center justify-between gap-4 select-none relative z-10 text-[10px] tracking-wider uppercase font-semibold text-white/60">
-
-        {/* Symbol and Pulse indicator */}
-        <div className="flex items-center gap-4">
-          <div className="flex items-center gap-1.5 font-bold text-white tracking-widest text-[11px]">
-            <span className="text-gold font-bold">★ {ticker.symbol}</span>
-          </div>
-          <div className="flex items-center gap-2 border-l border-white/10 pl-4">
-            <span className={`w-2 h-2 rounded-full ${isUpSession ? 'bg-emerald-500 animate-pulse' : 'bg-red-500 animate-pulse'}`}></span>
-            <span className={isUpSession ? 'text-emerald-400 font-bold' : 'text-red-400 font-bold'}>
-              ${ticker.price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-            </span>
-            <span className={`font-bold ml-1 ${isUpSession ? 'text-emerald-400' : 'text-red-400'}`}>
-              {isUpSession ? '+' : ''}{ticker.change.toFixed(2)}%
-            </span>
-          </div>
-        </div>
-
-        {/* Market Stats details */}
-        <div className="flex items-center gap-5 text-[9px] font-mono text-white/40">
-          <div>H: <span className="text-white/80">${ticker.high.toLocaleString(undefined, { maximumFractionDigits: 1 })}</span></div>
-          <div>L: <span className="text-white/80">${ticker.low.toLocaleString(undefined, { maximumFractionDigits: 1 })}</span></div>
-          <div>VOL: <span className="text-white/80">{(ticker.volume / 1000).toFixed(1)}k</span></div>
-          <div>SPREAD: <span className="text-gold">${ticker.spread}</span></div>
-          <div className="border-l border-white/10 pl-5 flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-            <span className="text-emerald-400 font-bold">{ticker.session}</span>
-          </div>
-        </div>
-
-      </div>
-
-      {/* Main SVG Viewport */}
-      <div className="relative w-full overflow-hidden">
-        <svg
-          viewBox="0 0 1000 450"
-          className="w-full h-auto cursor-crosshair overflow-visible"
-          onMouseMove={handleMouseMove}
-          onMouseLeave={handleMouseLeave}
-        >
-
-          {/* Subtle Grid Lines */}
-          <g className="grid-lines opacity-10">
-            {/* Horizontal lines */}
-            {Array.from({ length: 5 }).map((_, i) => {
-              const yVal = CHART_TOP + (CHART_HEIGHT / 5) * i;
-              return <line key={`grid-h-${i}`} x1={CHART_LEFT} y1={yVal} x2={CHART_RIGHT} y2={yVal} stroke="#ffffff" strokeDasharray="3 3" strokeWidth="0.5" />;
-            })}
-            {/* Vertical lines */}
-            {Array.from({ length: 6 }).map((_, i) => {
-              const xVal = CHART_LEFT + (CHART_WIDTH / 6) * i;
-              return <line key={`grid-v-${i}`} x1={xVal} y1={CHART_TOP} x2={xVal} y2={CHART_BOTTOM} stroke="#ffffff" strokeDasharray="3 3" strokeWidth="0.5" />;
-            })}
-          </g>
-
-          {/* Indicators layer: EMA and VWAP */}
-          {candles.length > 2 && (
-            <>
-              {/* VWAP Line */}
-              <path d={vwapPath} fill="none" stroke="#D4AF37" strokeWidth="1.75" strokeOpacity="0.8" className="transition-all duration-300 ease-out" />
-              {/* EMA Line (Golden) */}
-              <path d={emaPath} fill="none" stroke="#D4AF37" strokeWidth="1.75" strokeOpacity="0.9" className="transition-all duration-300 ease-out" />
-            </>
-          )}
-
-          {/* Volume Chart underlay (placed at bottom, max height of 60 pixels) */}
-          <g className="volume-bars opacity-30">
-            {candles.map((candle, i) => {
-              const x = getX(i) - 4;
-              const barHeight = (candle.volume / maxVolume) * 50;
-              const y = CHART_BOTTOM - barHeight;
-              const isUp = candle.close >= candle.open;
-              return (
-                <rect
-                  key={`vol-${i}`}
-                  x={x}
-                  y={y}
-                  width="8"
-                  height={barHeight}
-                  fill={isUp ? "#7E1C2C" : "#4a0b14"}
-                  rx="1"
-                />
-              );
-            })}
-          </g>
-
-          {/* Realistic OHLC Candlesticks */}
-          <g className="candlesticks">
-            {candles.map((candle, i) => {
-              const x = getX(i);
-              const openY = getY(candle.open);
-              const closeY = getY(candle.close);
-              const highY = getY(candle.high);
-              const lowY = getY(candle.low);
-
-              const isBullish = candle.close >= candle.open;
-              const bodyY = Math.min(openY, closeY);
-              const bodyHeight = Math.max(1.5, Math.abs(openY - closeY));
-
-              const strokeColor = isBullish ? "#7E1C2C" : "#b91c1c";
-              const fillColor = isBullish ? "#7E1C2C" : "#b91c1c";
-
-              return (
-                <g key={`candle-${i}`}>
-                  {/* Wicks (High to Low line) */}
-                  <line
-                    x1={x}
-                    y1={highY}
-                    x2={x}
-                    y2={lowY}
-                    stroke={strokeColor}
-                    strokeWidth="1.25"
-                  />
-                  {/* Candle Body */}
-                  <rect
-                    x={x - 6}
-                    y={bodyY}
-                    width="12"
-                    height={bodyHeight}
-                    fill={fillColor}
-                    stroke={strokeColor}
-                    strokeWidth="0.5"
-                    className="transition-all duration-150 ease-out"
-                    rx="1.5"
-                  />
-
-                  {/* Buy/Sell markers appearing under/above the candle */}
-                  {candle.marker === 'buy' && (
-                    <g className="animate-pulse">
-                      {/* Triangle pointing up */}
-                      <polygon
-                        points={`${x},${lowY + 12} ${x - 5.5},${lowY + 21} ${x + 5.5},${lowY + 21}`}
-                        fill="#7E1C2C"
-                        stroke="#ffffff"
-                        strokeWidth="0.5"
-                      />
-                      <text x={x} y={lowY + 29} fill="#7E1C2C" fontSize="7.5" fontFamily="monospace" textAnchor="middle" fontWeight="bold">BUY</text>
-                    </g>
-                  )}
-                  {candle.marker === 'sell' && (
-                    <g className="animate-pulse">
-                      {/* Triangle pointing down */}
-                      <polygon
-                        points={`${x},${highY - 12} ${x - 5.5},${highY - 21} ${x + 5.5},${highY - 21}`}
-                        fill="#b91c1c"
-                        stroke="#ffffff"
-                        strokeWidth="0.5"
-                      />
-                      <text x={x} y={highY - 25} fill="#b91c1c" fontSize="7.5" fontFamily="monospace" textAnchor="middle" fontWeight="bold">SELL</text>
-                    </g>
-                  )}
-                </g>
-              );
-            })}
-          </g>
-
-          {/* Live Price Tag Tracker (follows latest candle price Y coord) */}
-          {candles.length > 0 && (
-            <g className="latest-price-tag">
-              {/* Horizontal price line indicator */}
-              <line
-                x1={CHART_LEFT}
-                y1={getY(ticker.price)}
-                x2={CHART_RIGHT}
-                y2={getY(ticker.price)}
-                stroke={isUpSession ? "rgba(126,28,44,0.3)" : "rgba(185,28,28,0.3)"}
-                strokeDasharray="2 2"
-                strokeWidth="0.75"
-              />
-              {/* Price scale tag block */}
-              <rect
-                x={CHART_RIGHT + 2}
-                y={getY(ticker.price) - 8}
-                width="84"
-                height="16"
-                fill={isUpSession ? "#7E1C2C" : "#b91c1c"}
-                rx="3"
-              />
-              <text
-                x={CHART_RIGHT + 44}
-                y={getY(ticker.price) + 4}
-                fill="#ffffff"
-                fontSize="8.5"
-                fontFamily="monospace"
-                fontWeight="bold"
-                textAnchor="middle"
-              >
-                ${ticker.price.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
-              </text>
-            </g>
-          )}
-
-          {/* Trade Executions Flashing Dots overlay */}
-          {executions.map(exec => (
-            <g key={exec.id} className="trade-execution-flash">
-              <circle
-                cx={exec.x}
-                cy={getY(exec.price)}
-                r="18"
-                fill="none"
-                stroke={exec.type === 'buy' ? "#7E1C2C" : "#b91c1c"}
-                strokeWidth="1.5"
-                className="animate-ping opacity-60"
-              />
-              <circle
-                cx={exec.x}
-                cy={getY(exec.price)}
-                r="6"
-                fill={exec.type === 'buy' ? "#7E1C2C" : "#b91c1c"}
-                stroke="#ffffff"
-                strokeWidth="1"
-              />
-              <text
-                x={exec.x}
-                y={getY(exec.price) - 14}
-                fill={exec.type === 'buy' ? "#7E1C2C" : "#b91c1c"}
-                fontSize="8"
-                fontFamily="monospace"
-                fontWeight="bold"
-                textAnchor="middle"
-                className="animate-pulse"
-              >
-                {exec.amount}
-              </text>
-            </g>
-          ))}
-
-          {/* Crosshair Interaction Layer */}
-          {crosshair.active && (
-            <g className="crosshair-interactive-group">
-              {/* Horizontal line */}
-              <line
-                x1={CHART_LEFT}
-                y1={crosshair.y}
-                x2={CHART_RIGHT}
-                y2={crosshair.y}
-                stroke="#ffffff"
-                strokeDasharray="4 4"
-                strokeWidth="0.75"
-                strokeOpacity="0.5"
-              />
-              {/* Vertical line */}
-              <line
-                x1={crosshair.x}
-                y1={CHART_TOP}
-                x2={crosshair.x}
-                y2={CHART_BOTTOM}
-                stroke="#ffffff"
-                strokeDasharray="4 4"
-                strokeWidth="0.75"
-                strokeOpacity="0.5"
-              />
-
-              {/* Price axis label tooltip */}
-              <rect
-                x={CHART_RIGHT + 2}
-                y={crosshair.y - 8}
-                width="84"
-                height="16"
-                fill="#D4AF37"
-                rx="3"
-              />
-              <text
-                x={CHART_RIGHT + 44}
-                y={crosshair.y + 4}
-                fill="#0c0103"
-                fontSize="8.5"
-                fontFamily="monospace"
-                fontWeight="bold"
-                textAnchor="middle"
-              >
-                ${crosshair.price.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
-              </text>
-
-              {/* Time axis label tooltip */}
-              {crosshair.time && (
-                <g>
-                  <rect
-                    x={crosshair.x - 30}
-                    y={CHART_BOTTOM + 2}
-                    width="60"
-                    height="15"
-                    fill="#D4AF37"
-                    rx="3"
-                  />
-                  <text
-                    x={crosshair.x}
-                    y={CHART_BOTTOM + 12}
-                    fill="#0c0103"
-                    fontSize="8.5"
-                    fontFamily="monospace"
-                    fontWeight="bold"
-                    textAnchor="middle"
-                  >
-                    {crosshair.time}
-                  </text>
-                </g>
-              )}
-            </g>
-          )}
-
-          {/* Right Price Scale Axis grid line and text */}
-          <line x1={CHART_RIGHT} y1={CHART_TOP} x2={CHART_RIGHT} y2={CHART_BOTTOM} stroke="rgba(201,162,77,0.2)" strokeWidth="1" />
-          <g className="price-axis-text text-[8.5px] font-mono fill-white/40">
-            {Array.from({ length: 5 }).map((_, i) => {
-              const pricePoint = minPrice + (priceRange / 5) * i;
-              const yVal = CHART_BOTTOM - (CHART_HEIGHT / 5) * i;
-              return (
-                <text key={`price-lbl-${i}`} x={CHART_RIGHT + 8} y={yVal + 3} textAnchor="start">
-                  ${pricePoint.toLocaleString(undefined, { maximumFractionDigits: 0 })}
-                </text>
-              );
-            })}
-          </g>
-
-          {/* Horizontal Timeline scale at the bottom */}
-          <line x1={CHART_LEFT} y1={CHART_BOTTOM} x2={CHART_RIGHT} y2={CHART_BOTTOM} stroke="rgba(201,162,77,0.2)" strokeWidth="1" />
-          <g className="time-axis-text text-[8.5px] font-mono fill-white/40">
-            {candles.filter((_, idx) => idx % 4 === 0).map((candle, idx) => {
-              const xVal = getX(idx * 4);
-              return (
-                <g key={`time-lbl-${idx}`}>
-                  <line x1={xVal} y1={CHART_BOTTOM} x2={xVal} y2={CHART_BOTTOM + 4} stroke="rgba(201,162,77,0.3)" strokeWidth="0.75" />
-                  <text x={xVal} y={CHART_BOTTOM + 16} textAnchor="middle">
-                    {candle.time}
-                  </text>
-                </g>
-              );
-            })}
-          </g>
-
-        </svg>
-      </div>
-
-      {/* Floating Indicator labels */}
-      <div className="absolute top-16 left-16 flex gap-3 text-[7.5px] font-mono font-bold select-none tracking-widest pointer-events-none">
-        <span className="text-[#D4AF37] border border-gold/25 px-1.5 py-0.5 rounded bg-black/40">EMA (9)</span>
-        <span className="text-[#D4AF37] border border-gold/25 px-1.5 py-0.5 rounded bg-black/40">VWAP</span>
-      </div>
-
-    </div>
-  );
-}
-
 export default function App() {
   // ==========================================
   // STATE MANAGEMENT
   // ==========================================
   const [isLoading, setIsLoading] = useState(true);
-  const [currentPage, setCurrentPage] = useState('home');
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [currentTestimonial, setCurrentTestimonial] = useState(0);
@@ -2002,7 +1224,6 @@ export default function App() {
   const [chatbotMessages, setChatbotMessages] = useState([]);
   const [chatbotInput, setChatbotInput] = useState('');
   const [isAiTyping, setIsAiTyping] = useState(false);
-  const [chatUser, setChatUser] = useState({ name: '', phone: '' });
   const chatEndRef = useRef(null);
 
   useEffect(() => {
@@ -2010,10 +1231,6 @@ export default function App() {
       chatEndRef.current.scrollIntoView({ behavior: 'smooth' });
     }
   }, [chatbotMessages, isAiTyping]);
-
-
-
-  // Futuristic Dashboard States (Removed in favor of embedded PremiumTradingTerminal)
 
   // Testimonial Autoplay Ref
   const autoplayRef = useRef(null);
@@ -2209,60 +1426,24 @@ export default function App() {
 
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      // 1. Hero Load Animations (Only if on Home page)
-      if (currentPage === 'home') {
-        const heroTl = gsap.timeline();
-        if (prefersReducedMotion) {
-          heroTl.fromTo('.hero-heading', { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'power1.inOut', overwrite: 'auto' })
-            .fromTo('.hero-desc', { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'power1.inOut', overwrite: 'auto' }, '-=0.35')
-            .fromTo('.hero-btn', { opacity: 0 }, { opacity: 1, duration: 0.5, stagger: 0.1, ease: 'power1.inOut', overwrite: 'auto' }, '-=0.35')
-            .fromTo('.hero-feature-item', { opacity: 0 }, { opacity: 1, duration: 0.5, stagger: 0.1, ease: 'power1.inOut', overwrite: 'auto' }, '-=0.35');
-        } else {
-          heroTl.fromTo('.hero-heading', { opacity: 0 }, { opacity: 1, duration: 0.6, ease: 'power1.inOut', overwrite: 'auto' })
-            .fromTo('.hero-desc', { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power1.inOut', overwrite: 'auto' }, '-=0.4')
-            .fromTo('.hero-btn', { y: 5, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.15, ease: 'power1.inOut', overwrite: 'auto' }, '-=0.4')
-            .fromTo('.hero-feature-item', { y: 15, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.1, ease: 'power1.inOut', overwrite: 'auto' }, '-=0.3');
+      // 1. Hero Load Animations
+      const heroTl = gsap.timeline();
+      if (prefersReducedMotion) {
+        heroTl.fromTo('.hero-heading', { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'power1.inOut', overwrite: 'auto' })
+          .fromTo('.hero-desc', { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'power1.inOut', overwrite: 'auto' }, '-=0.35')
+          .fromTo('.hero-btn', { opacity: 0 }, { opacity: 1, duration: 0.5, stagger: 0.1, ease: 'power1.inOut', overwrite: 'auto' }, '-=0.35')
+          .fromTo('.hero-feature-item', { opacity: 0 }, { opacity: 1, duration: 0.5, stagger: 0.1, ease: 'power1.inOut', overwrite: 'auto' }, '-=0.35');
+      } else {
+        heroTl.fromTo('.hero-heading', { opacity: 0 }, { opacity: 1, duration: 0.6, ease: 'power1.inOut', overwrite: 'auto' })
+          .fromTo('.hero-desc', { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power1.inOut', overwrite: 'auto' }, '-=0.4')
+          .fromTo('.hero-btn', { y: 5, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.15, ease: 'power1.inOut', overwrite: 'auto' }, '-=0.4')
+          .fromTo('.hero-feature-item', { y: 15, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.1, ease: 'power1.inOut', overwrite: 'auto' }, '-=0.3');
 
-          // Subtle background zoom
-          gsap.to('.hero-bg-img', { scale: 1.02, duration: 6, ease: 'power1.inOut' });
-        }
+        // Subtle background zoom
+        gsap.to('.hero-bg-img', { scale: 1.02, duration: 6, ease: 'power1.inOut' });
       }
 
-      // 2. Features entrance
-      if (document.querySelector('.features-grid-el')) {
-        gsap.fromTo('.feature-card-el',
-          { y: prefersReducedMotion ? 0 : 20, opacity: 0 },
-          {
-            scrollTrigger: { trigger: '.features-grid-el', start: 'top 85%' },
-            y: 0,
-            opacity: 1,
-            duration: 0.5,
-            stagger: 0.1,
-            ease: 'power1.inOut',
-            overwrite: 'auto'
-          }
-        );
-      }
-
-      // 3. Strengths Cards Stagger
-      if (document.querySelector('.strengths-grid-el')) {
-        gsap.fromTo('.strength-card-el',
-          { y: prefersReducedMotion ? 0 : 25, opacity: 0 },
-          {
-            scrollTrigger: { trigger: '.strengths-grid-el', start: 'top 85%' },
-            y: 0,
-            opacity: 1,
-            duration: 0.5,
-            stagger: 0.1,
-            ease: 'power1.inOut',
-            overwrite: 'auto'
-          }
-        );
-      }
-
-
-
-      // 5. Inside Gallery Cards & Premium Sweeping Gold Line
+      // 2. Inside Gallery Cards & Premium Sweeping Gold Line
       if (document.querySelector('.inside-grid-el')) {
         const insideTimeline = gsap.timeline({
           scrollTrigger: {
@@ -2278,14 +1459,6 @@ export default function App() {
             duration: 0.85,
             ease: 'power3.inOut'
           });
-        }
-
-        if (document.querySelector('.inside-header-line')) {
-          insideTimeline.fromTo('.inside-header-line',
-            { scaleX: 0, opacity: 0 },
-            { scaleX: 1, opacity: 1, duration: 0.6, ease: 'power2.out' },
-            '-=0.6'
-          );
         }
 
         insideTimeline.fromTo('.inside-card-el',
@@ -2415,7 +1588,6 @@ export default function App() {
       window.open(whatsappUrl, '_blank');
 
       // Simultaneously open and activate Bee Assistant AI
-      setChatUser({ name, phone });
       const initialHasEmoji = /(\u00a9|\u00ae|[\u2000-\u3300]|\ud83c[\ud000-\udfff]|\ud83d[\ud000-\udfff]|\ud83e[\ud000-\udfff])/g.test(msg);
       const currentTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
