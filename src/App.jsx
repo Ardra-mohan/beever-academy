@@ -6,7 +6,7 @@ import {
   Users, Globe,
   Monitor, ChevronLeft, ChevronRight,
   MapPin, Phone, Mail, Facebook, Instagram, Linkedin, Youtube,
-  Quote, Sparkles, X, ArrowRight, CheckCircle2,
+  Quote, Sparkles, X, ArrowRight, ArrowDown, ArrowUpRight, CheckCircle2,
   Star, TrendingUp, Clock, MessageSquare, Send,
   ShieldCheck, BookOpen, Target, Award, Compass, AlertCircle
 } from 'lucide-react';
@@ -2002,6 +2002,160 @@ export default function App() {
     </section>
   );
 
+  const renderTwoSchools = () => {
+    const tradingTags = [
+      "Gold · XAUUSD",
+      "Nasdaq · US100",
+      "Forex",
+      "MT5 & TradingView",
+      "Risk Discipline"
+    ];
+
+    return (
+      <section
+        id="schools"
+        aria-labelledby="schools-heading"
+        className="py-14 sm:py-20 bg-[#FCF5E9] relative overflow-hidden"
+      >
+        <div className="max-w-[1160px] mx-auto px-4 sm:px-8 relative z-10 text-left">
+          {/* Eyebrow */}
+          <div className="flex items-center gap-3 mb-3.5">
+            <span className="w-8 h-[2px] bg-[#9E1432] flex-shrink-0"></span>
+            <span className="font-sans text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.22em] text-[#8C122D]">
+              ONE ACADEMY · TWO FUTURES
+            </span>
+          </div>
+
+          {/* Bold Two-Line Heading */}
+          <h2
+            id="schools-heading"
+            className="font-sans font-black uppercase tracking-[-0.02em] leading-[1.02] text-3xl sm:text-5xl md:text-[52px] text-[#3A0712] mb-4"
+          >
+            TRADE THE MARKETS.
+            <br />
+            BUILD WITH <span className="text-[#B81335]">AI &amp; WEB3.</span>
+          </h2>
+
+          {/* Subtitle */}
+          <p className="font-sans text-xs sm:text-sm md:text-[15px] text-charcoal/75 max-w-[680px] leading-relaxed mb-8 sm:mb-10">
+            Beever Academy is home to two specialised schools under one roof on Sheikh Zayed Road. Master financial markets here — or step into the future with our AI &amp; Web3 Academy.
+          </p>
+
+          {/* Two Asymmetric School Cards */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
+            {/* Left Card: School 01 - Financial Markets */}
+            <div className="lg:col-span-7 relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#23030A] via-[#170105] to-[#0E0002] border border-gold/20 p-7 sm:p-9 shadow-[0_18px_40px_-14px_rgba(23,1,5,0.45)] hover:border-gold/45 transition-all duration-300 flex flex-col justify-between">
+              <div className="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full bg-gold/10 blur-3xl"></div>
+
+              <div className="relative z-10">
+                <span className="inline-flex items-center px-3.5 py-1.5 rounded-full border border-white/20 bg-white/5 text-white/90 font-sans text-[10px] font-bold uppercase tracking-[0.16em] mb-5">
+                  SCHOOL 01 · FINANCIAL MARKETS
+                </span>
+
+                <h3 className="font-sans font-black uppercase tracking-[-0.015em] leading-[1.04] text-2xl sm:text-4xl text-white mb-4">
+                  BEEVER TRADING <span className="text-[#E9C15A]">ACADEMY</span>
+                </h3>
+
+                <p className="font-sans text-xs sm:text-[14px] text-white/80 leading-relaxed max-w-[520px] mb-6">
+                  Structured trading education from first candle to advanced analysis — ICT &amp; Smart Money Concepts, MSNR, multi-timeframe entry models and disciplined risk management, taught with live chart practice.
+                </p>
+
+                <div className="flex flex-wrap gap-2 mb-7">
+                  {tradingTags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-3 py-1 rounded-full bg-white/[0.06] border border-white/15 text-white/85 font-sans text-[11px] font-medium"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="relative z-10">
+                <a
+                  href="#contact"
+                  className="gold-gradient-bg inline-flex items-center gap-2 px-6 py-3 rounded-full text-[#1A0206] font-sans text-xs sm:text-[13px] font-bold tracking-wide shadow-lg hover:brightness-110 hover:-translate-y-0.5 transition-all duration-300"
+                >
+                  <span>Connect with Us</span>
+                  <ArrowDown className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </div>
+
+            {/* Right Card: School 02 - Beever AI.Web3 Academy */}
+            <div className="lg:col-span-5 relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#6A081E] via-[#4B0414] to-[#240209] border border-gold/25 p-7 sm:p-9 shadow-[0_18px_40px_-14px_rgba(75,4,20,0.45)] hover:border-gold/50 transition-all duration-300 flex flex-col justify-between group">
+              {/* Decorative Glowing AI & Web3 Neural Orb Graphic */}
+              <div className="pointer-events-none absolute -bottom-10 -right-10 w-64 h-64 sm:w-72 sm:h-72 opacity-80 group-hover:scale-105 transition-transform duration-700">
+                <div className="absolute inset-6 rounded-full bg-gradient-to-tr from-gold/25 via-[#F2DFA2]/15 to-transparent blur-2xl"></div>
+                <svg viewBox="0 0 260 260" fill="none" className="w-full h-full" aria-hidden="true">
+                  <defs>
+                    <radialGradient id="ai-orb-glow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stopColor="#FFF5D6" stopOpacity="0.9" />
+                      <stop offset="35%" stopColor="#E9C15A" stopOpacity="0.45" />
+                      <stop offset="70%" stopColor="#A67E2D" stopOpacity="0.12" />
+                      <stop offset="100%" stopColor="#4B0414" stopOpacity="0" />
+                    </radialGradient>
+                  </defs>
+                  <circle cx="150" cy="150" r="95" fill="url(#ai-orb-glow)" />
+                  <circle cx="150" cy="150" r="76" stroke="#F2DFA2" strokeOpacity="0.3" strokeWidth="1" strokeDasharray="4 6" />
+                  <ellipse cx="150" cy="150" rx="88" ry="34" transform="rotate(-22 150 150)" stroke="#E9C15A" strokeOpacity="0.5" strokeWidth="1.2" />
+                  <ellipse cx="150" cy="150" rx="88" ry="34" transform="rotate(34 150 150)" stroke="#F2DFA2" strokeOpacity="0.35" strokeWidth="1" />
+                  <ellipse cx="150" cy="150" rx="48" ry="78" transform="rotate(-12 150 150)" stroke="#C9A24D" strokeOpacity="0.35" strokeWidth="0.9" />
+                  <g stroke="#F2DFA2" strokeOpacity="0.4" strokeWidth="0.8">
+                    <line x1="150" y1="150" x2="108" y2="112" />
+                    <line x1="150" y1="150" x2="196" y2="118" />
+                    <line x1="150" y1="150" x2="188" y2="188" />
+                    <line x1="150" y1="150" x2="114" y2="184" />
+                    <line x1="108" y1="112" x2="196" y2="118" />
+                    <line x1="196" y1="118" x2="188" y2="188" />
+                    <line x1="114" y1="184" x2="188" y2="188" />
+                    <line x1="108" y1="112" x2="114" y2="184" />
+                  </g>
+                  <g fill="#FFF5D6">
+                    <circle cx="150" cy="150" r="6" />
+                    <circle cx="108" cy="112" r="3.5" fill="#E9C15A" />
+                    <circle cx="196" cy="118" r="4" fill="#F2DFA2" />
+                    <circle cx="188" cy="188" r="3.5" fill="#E9C15A" />
+                    <circle cx="114" cy="184" r="3" fill="#F2DFA2" />
+                    <circle cx="218" cy="96" r="2.2" fill="#FFF5D6" fillOpacity="0.7" />
+                    <circle cx="88" cy="148" r="2" fill="#E9C15A" fillOpacity="0.75" />
+                  </g>
+                </svg>
+              </div>
+
+              <div className="relative z-10">
+                <span className="inline-flex items-center px-3.5 py-1.5 rounded-full border border-white/25 bg-white/10 text-white font-sans text-[10px] font-bold uppercase tracking-[0.16em] mb-5">
+                  SCHOOL 02 · NEW
+                </span>
+
+                <h3 className="font-sans font-black uppercase tracking-[-0.015em] leading-[1.02] text-2xl sm:text-4xl text-white mb-4">
+                  BEEVER AI.WEB3
+                  <br />
+                  ACADEMY
+                </h3>
+
+                <p className="font-sans text-xs sm:text-[14px] text-white/85 leading-relaxed max-w-[340px] mb-7">
+                  AI foundations, generative AI, AI agents, blockchain, Solidity &amp; DeFi — a full separate website, fully loaded.
+                </p>
+              </div>
+
+              <div className="relative z-10">
+                <a
+                  href="https://ai.beeveracademy.com"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-[#6A081E] font-sans text-xs sm:text-[13px] font-bold tracking-wide shadow-lg hover:bg-gold-light hover:text-[#37060F] hover:-translate-y-0.5 transition-all duration-300"
+                >
+                  <span>Open AI &amp; Web3 Site</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  };
+
   const renderAbout = () => (
     <section id="about" className="py-20 md:py-32 bg-ivory">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
@@ -3583,6 +3737,7 @@ export default function App() {
 
       <>
         {renderHero()}
+        {renderTwoSchools()}
         {renderAbout()}
         {renderGlobalNetwork()}
         {renderStrengths()}
