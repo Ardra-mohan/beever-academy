@@ -231,9 +231,9 @@ const MentorsSliderSection = React.memo(() => {
         <span className="font-sans uppercase text-gold text-[11px] tracking-[0.25em] font-semibold block mb-3">
           FACULTY & MENTORSHIP
         </span>
-        <h3 className="text-3xl md:text-4xl lg:text-5xl font-serif text-white font-bold tracking-wide">
-          Meet Our Distinguish Mentors
-        </h3>
+        <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif text-white font-bold tracking-wide">
+          Meet Our Distinguished Mentors
+        </h2>
         <div className="w-[80px] h-[2px] bg-gold mx-auto mt-4 opacity-70"></div>
         <p className="text-xs sm:text-sm text-white/60 font-light max-w-[650px] mx-auto mt-4 leading-relaxed">
           Direct guidance from industry experts and institutional market leaders dedicated to your professional growth.
@@ -299,7 +299,9 @@ const MentorsSliderSection = React.memo(() => {
                 <div className="relative h-[320px] sm:h-[360px] overflow-hidden bg-black/60">
                   <img
                     src={mentor.img}
-                    alt={mentor.name}
+                    alt={`${mentor.name}, ${mentor.title} at Beever Academy Dubai`}
+                    width="340"
+                    height="360"
                     decoding="async"
                     loading="lazy"
                     className="w-full h-full object-cover object-top group-hover/card:scale-105 transition-transform duration-500 ease-out mentor-card-gpu"
@@ -317,9 +319,9 @@ const MentorsSliderSection = React.memo(() => {
 
                 {/* Mentor Info & Label */}
                 <div className="p-6 relative z-10 bg-[#0d0204] border-t border-gold/10">
-                  <h4 className="font-serif text-lg sm:text-xl font-bold text-white tracking-wide uppercase group-hover/card:text-gold transition-colors duration-300 leading-snug min-h-[56px] flex items-center">
+                  <h3 className="font-serif text-lg sm:text-xl font-bold text-white tracking-wide uppercase group-hover/card:text-gold transition-colors duration-300 leading-snug min-h-[56px] flex items-center">
                     {mentor.name}
-                  </h4>
+                  </h3>
                   <p className="text-xs font-sans text-gold/90 font-medium tracking-wider mt-1 uppercase">
                     {mentor.title}
                   </p>
@@ -451,9 +453,9 @@ const InsideGalleryCardItem = React.memo(({ card, i }) => {
 
           {/* Title & Explore Indicator Container */}
           <div className="absolute bottom-5 left-6 right-6 z-20">
-            <h3 className="font-serif text-xl text-white font-medium drop-shadow-md transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1">
+            <h4 className="font-serif text-xl text-white font-medium drop-shadow-md transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1">
               {card.title}
-            </h3>
+            </h4>
 
             {/* Minimal EXPLORE → Indicator */}
             <div className="flex items-center gap-2 mt-2 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] text-[11px] font-sans font-semibold tracking-[0.18em] text-gold uppercase">
@@ -1209,7 +1211,7 @@ export default function App() {
   // ==========================================
   // STATE MANAGEMENT
   // ==========================================
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [currentTestimonial, setCurrentTestimonial] = useState(0);
@@ -1261,7 +1263,7 @@ export default function App() {
       name: "Victoria Kincaid",
       meta: "Investment Banking Associate",
       rating: 5,
-      img: "https://placehold.co/150x150/170105/D4AF37/png?text=VK"
+      initials: "VK"
     },
     {
       heading: "Professional Growth",
@@ -1269,7 +1271,7 @@ export default function App() {
       name: "Charles Harrison",
       meta: "Senior Tech Consultant",
       rating: 5,
-      img: "https://placehold.co/150x150/170105/D4AF37/png?text=CH"
+      initials: "CH"
     },
     {
       heading: "Industry Success",
@@ -1277,34 +1279,13 @@ export default function App() {
       name: "Aravind Sharma",
       meta: "Co-Founder, Fintech Solutions",
       rating: 5,
-      img: "https://placehold.co/150x150/170105/D4AF37/png?text=AS"
+      initials: "AS"
     }
   ];
 
   // ==========================================
   // EFFECT HOOKS
   // ==========================================
-
-  // Loading Screen Timer — dismiss on DOM ready instead of waiting for every image on the page
-  useEffect(() => {
-    let timerId;
-    const hideLoader = () => {
-      timerId = setTimeout(() => {
-        setIsLoading(false);
-      }, 350);
-    };
-
-    if (document.readyState === 'interactive' || document.readyState === 'complete') {
-      hideLoader();
-    } else {
-      document.addEventListener('DOMContentLoaded', hideLoader, { once: true });
-    }
-
-    return () => {
-      document.removeEventListener('DOMContentLoaded', hideLoader);
-      if (timerId) clearTimeout(timerId);
-    };
-  }, []);
 
   // Hash Change SPA Routing
   useEffect(() => {
@@ -1811,9 +1792,9 @@ export default function App() {
               <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-green-500 rounded-full border border-[#170105] animate-pulse"></span>
             </div>
             <div className="text-left min-w-0">
-              <h4 className="text-sm font-semibold text-white font-serif tracking-wider flex items-center gap-1.5 whitespace-nowrap">
+              <p className="text-sm font-semibold text-white font-serif tracking-wider flex items-center gap-1.5 whitespace-nowrap">
                 BEE ASSISTANT <span className="text-[9px] px-1.5 py-0.5 rounded bg-gold/15 text-gold-light border border-gold/25 font-sans font-bold">AI</span>
-              </h4>
+              </p>
               <p className="text-[10px] text-white/50 tracking-wider truncate">Official AI Assistant</p>
             </div>
           </div>
@@ -1929,7 +1910,7 @@ export default function App() {
             <span className="text-white font-bold">LEAD TOMORROW.</span>
           </h1>
           <p className="hero-desc text-base md:text-lg font-light text-text-light/90 mb-10 max-w-[580px] leading-relaxed">
-            Dubai's premium academy for financial markets, professional skills and personal growth. Practical education. Real insights. Future ready.
+            Dubai's KHDA-permitted academy for trading and financial market education. Practical chart analysis, structured courses and risk discipline on Sheikh Zayed Road.
           </p>
           <div className="flex flex-wrap gap-5">
             <a href="#programs" className="hero-btn btn btn-gold gold-gradient-bg text-burgundy-dark px-8 py-4 font-semibold uppercase tracking-widest shadow-lg hover:shadow-xl hover:-translate-y-[2px] transition-all duration-300 flex items-center gap-2">
@@ -1967,7 +1948,7 @@ export default function App() {
               <MapPin className="w-5 h-5 text-gold" strokeWidth={1.5} />
             </div>
             <div>
-              <h4 className="font-serif text-sm font-bold text-gold uppercase tracking-wider mb-1">Dubai Based</h4>
+              <p className="font-serif text-sm font-bold text-gold uppercase tracking-wider mb-1">Dubai Based</p>
               <p className="text-xs text-white/70 leading-relaxed">Located in the heart of Dubai's business district.</p>
             </div>
           </div>
@@ -1980,7 +1961,7 @@ export default function App() {
               </svg>
             </div>
             <div>
-              <h4 className="font-serif text-sm font-bold text-gold uppercase tracking-wider mb-1">Modern Environment</h4>
+              <p className="font-serif text-sm font-bold text-gold uppercase tracking-wider mb-1">Modern Environment</p>
               <p className="text-xs text-white/70 leading-relaxed">State-of-the-art classrooms for focused learning.</p>
             </div>
           </div>
@@ -1991,7 +1972,7 @@ export default function App() {
               <TrendingUp className="w-5 h-5 text-gold" strokeWidth={1.5} />
             </div>
             <div>
-              <h4 className="font-serif text-sm font-bold text-gold uppercase tracking-wider mb-1">Industry Focused</h4>
+              <p className="font-serif text-sm font-bold text-gold uppercase tracking-wider mb-1">Industry Focused</p>
               <p className="text-xs text-white/70 leading-relaxed">Practical training aligned with real market needs.</p>
             </div>
           </div>
@@ -2002,7 +1983,7 @@ export default function App() {
               <Users className="w-5 h-5 text-gold" strokeWidth={1.5} />
             </div>
             <div>
-              <h4 className="font-serif text-sm font-bold text-gold uppercase tracking-wider mb-1">Community Driven</h4>
+              <p className="font-serif text-sm font-bold text-gold uppercase tracking-wider mb-1">Community Driven</p>
               <p className="text-xs text-white/70 leading-relaxed">Learn, grow and network with like-minded people.</p>
             </div>
           </div>
@@ -2046,7 +2027,7 @@ export default function App() {
                   <ShieldCheck className="w-5 h-5 text-gold flex-shrink-0" />
                   <span className="font-sans text-[10px] font-bold text-gold uppercase tracking-wider">Approved & Permitted</span>
                 </div>
-                <h4 className="font-serif text-lg text-white mb-1.5 font-bold">KHDA Permitted</h4>
+                <p className="font-serif text-lg text-white mb-1.5 font-bold">KHDA Permitted</p>
                 <p className="text-xs text-text-light/90 leading-relaxed">This institution is approved and permitted by KHDA.</p>
                 <Sparkles className="absolute -top-[10px] -right-[10px] w-[30px] h-[30px] text-gold/20" />
               </div>
@@ -2077,7 +2058,7 @@ export default function App() {
                 <div className="w-9 h-9 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold-dark mb-3">
                   <Compass className="w-5 h-5" />
                 </div>
-                <h4 className="font-serif text-lg font-bold text-burgundy mb-2">Our Vision</h4>
+                <h3 className="font-serif text-lg font-bold text-burgundy mb-2">Our Vision</h3>
                 <p className="text-xs sm:text-[13px] text-text-secondary leading-relaxed">
                   To develop informed, disciplined learners who approach financial markets with clarity and responsibility.
                 </p>
@@ -2087,7 +2068,7 @@ export default function App() {
                 <div className="w-9 h-9 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold-dark mb-3">
                   <Target className="w-5 h-5" />
                 </div>
-                <h4 className="font-serif text-lg font-bold text-burgundy mb-2">Our Mission</h4>
+                <h3 className="font-serif text-lg font-bold text-burgundy mb-2">Our Mission</h3>
                 <p className="text-xs sm:text-[13px] text-text-secondary leading-relaxed">
                   To make trading education clear and practical through structured teaching, chart-based learning and a focus on risk management.
                 </p>
@@ -2105,7 +2086,7 @@ export default function App() {
                     <BookOpen className="w-4 h-4" />
                   </div>
                   <div>
-                    <h5 className="font-serif text-sm font-bold text-burgundy leading-snug">Market Understanding</h5>
+                    <h4 className="font-serif text-sm font-bold text-burgundy leading-snug">Market Understanding</h4>
                   </div>
                 </div>
 
@@ -2114,7 +2095,7 @@ export default function App() {
                     <TrendingUp className="w-4 h-4" />
                   </div>
                   <div>
-                    <h5 className="font-serif text-sm font-bold text-burgundy leading-snug">Practical Analysis</h5>
+                    <h4 className="font-serif text-sm font-bold text-burgundy leading-snug">Practical Analysis</h4>
                   </div>
                 </div>
 
@@ -2123,7 +2104,7 @@ export default function App() {
                     <ShieldCheck className="w-4 h-4" />
                   </div>
                   <div>
-                    <h5 className="font-serif text-sm font-bold text-burgundy leading-snug">Trading Discipline</h5>
+                    <h4 className="font-serif text-sm font-bold text-burgundy leading-snug">Trading Discipline</h4>
                   </div>
                 </div>
               </div>
@@ -2167,7 +2148,7 @@ export default function App() {
                 <div className="w-8 h-8 rounded-lg bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-3">
                   <Star className="w-4 h-4" />
                 </div>
-                <h4 className="font-serif text-sm font-bold text-gold mb-1">20+ Years Expertise</h4>
+                <h3 className="font-serif text-sm font-bold text-gold mb-1">20+ Years Expertise</h3>
                 <p className="text-xs text-white/70 leading-relaxed">Direct mentorship from seasoned market practitioners and strategists.</p>
               </div>
 
@@ -2175,15 +2156,15 @@ export default function App() {
                 <div className="w-8 h-8 rounded-lg bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-3">
                   <Globe className="w-4 h-4" />
                 </div>
-                <h4 className="font-serif text-sm font-bold text-gold mb-1">Global Connectivity</h4>
-                <p className="text-xs text-white/70 leading-relaxed">Connecting Dubai to major international financial hubs across 8 global markets.</p>
+                <h3 className="font-serif text-sm font-bold text-gold mb-1">Global Connectivity</h3>
+                <p className="text-xs text-white/70 leading-relaxed">Connecting Dubai to major international financial hubs across 7 global markets.</p>
               </div>
 
               <div className="p-4 rounded-2xl bg-white/5 border border-burgundy-light/30 backdrop-blur-md hover:border-gold/50 transition-all duration-300">
                 <div className="w-8 h-8 rounded-lg bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-3">
                   <TrendingUp className="w-4 h-4" />
                 </div>
-                <h4 className="font-serif text-sm font-bold text-gold mb-1">Practical Learning</h4>
+                <h3 className="font-serif text-sm font-bold text-gold mb-1">Practical Learning</h3>
                 <p className="text-xs text-white/70 leading-relaxed">Hands-on market simulation, live liquidity dynamics, and real analytical tools.</p>
               </div>
 
@@ -2191,7 +2172,7 @@ export default function App() {
                 <div className="w-8 h-8 rounded-lg bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-3">
                   <CheckCircle2 className="w-4 h-4" />
                 </div>
-                <h4 className="font-serif text-sm font-bold text-gold mb-1">Career Growth</h4>
+                <h3 className="font-serif text-sm font-bold text-gold mb-1">Career Growth</h3>
                 <p className="text-xs text-white/70 leading-relaxed">Structured advancement and professional networking with top corporate entities.</p>
               </div>
             </div>
@@ -2299,7 +2280,7 @@ export default function App() {
             <Sparkles className="w-3 h-3 text-gold-dark opacity-80" />
           </div>
 
-          <h4
+          <p
             className={`font-serif text-lg sm:text-xl font-bold tracking-[0.16em] uppercase transition-all duration-700 ease-out ${
               isVisible
                 ? 'opacity-100 translate-y-0 text-gold-shimmer'
@@ -2307,7 +2288,7 @@ export default function App() {
             }`}
           >
             LAUNCHING SOON
-          </h4>
+          </p>
 
           {/* Thin Gold Line Expanding Outward from Center */}
           <div className="relative py-1.5 flex justify-center">
@@ -2544,9 +2525,9 @@ export default function App() {
             <h2 className="text-4xl md:text-5xl font-serif text-white mb-3 font-bold tracking-wide">
               The Learning Experience.
             </h2>
-            <h3 className="text-lg md:text-xl font-serif text-gold-light mb-4 font-medium italic">
+            <p className="text-lg md:text-xl font-serif text-gold-light mb-4 font-medium italic">
               Learn with Guidance. Develop Through Practice.
-            </h3>
+            </p>
             <div className="w-[80px] h-[2px] bg-gold mx-auto mb-6 opacity-80"></div>
           </div>
 
@@ -2566,9 +2547,9 @@ export default function App() {
                     </div>
                   </div>
 
-                  <h4 className="font-serif text-base font-bold text-white mb-3 tracking-wide group-hover:text-gold transition-colors duration-300">
+                  <h3 className="font-serif text-base font-bold text-white mb-3 tracking-wide group-hover:text-gold transition-colors duration-300">
                     {stage.title}
-                  </h4>
+                  </h3>
 
                   <p className="text-xs sm:text-[13px] text-white/80 leading-relaxed font-light">
                     {stage.desc}
@@ -2644,7 +2625,9 @@ export default function App() {
                 <div className="w-[140px] sm:w-[150px] md:w-[160px] h-[180px] sm:h-[195px] md:h-[205px] flex-shrink-0 p-1 rounded-xl border-2 border-burgundy bg-white shadow-md overflow-hidden group-hover:border-burgundy-light transition-colors duration-300">
                   <img
                     src={director.img}
-                    alt={director.name}
+                    alt={`${director.name}, ${director.title} at Beever Academy`}
+                    width="160"
+                    height="205"
                     className="w-full h-full object-cover object-top rounded-lg group-hover:scale-105 transition-transform duration-500 ease-out"
                     loading="lazy"
                     decoding="async"
@@ -2728,9 +2711,9 @@ export default function App() {
             <h2 className="text-4xl md:text-5xl font-serif text-burgundy mb-3 font-bold">
               Our Learning Environment.
             </h2>
-            <h3 className="text-lg md:text-xl font-serif text-gold-dark mb-4 font-medium italic">
+            <p className="text-lg md:text-xl font-serif text-gold-dark mb-4 font-medium italic">
               A Focused Space. A Wider Perspective.
-            </h3>
+            </p>
             <div className="w-[80px] h-[2px] bg-gold-gradient mx-auto mb-6"></div>
           </div>
 
@@ -2744,7 +2727,9 @@ export default function App() {
                 <div className="h-[200px] overflow-hidden relative">
                   <img
                     src={pillar.img}
-                    alt={pillar.title}
+                    alt={`${pillar.title} at Beever Academy Dubai`}
+                    width="450"
+                    height="200"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
                     decoding="async"
@@ -2761,9 +2746,9 @@ export default function App() {
                 </div>
 
                 <div className="p-6">
-                  <h4 className="font-serif text-base font-bold text-burgundy mb-2 group-hover:text-gold transition-colors duration-300">
+                  <h3 className="font-serif text-base font-bold text-burgundy mb-2 group-hover:text-gold transition-colors duration-300">
                     {pillar.title}
-                  </h4>
+                  </h3>
                   <p className="text-xs sm:text-[13px] text-text-secondary leading-relaxed">
                     {pillar.desc}
                   </p>
@@ -2774,9 +2759,9 @@ export default function App() {
 
           {/* Preserved Inside Gallery Cards */}
           <div className="border-t border-burgundy/10 pt-16">
-            <h4 className="font-serif text-2xl md:text-3xl font-bold text-burgundy mb-3">
+            <h3 className="font-serif text-2xl md:text-3xl font-bold text-burgundy mb-3">
               Inside Beever Academy
-            </h4>
+            </h3>
             <p className="text-xs sm:text-sm text-text-secondary max-w-[650px] mx-auto mb-10 leading-relaxed">
               Explore our modern workstations, collaborative meeting suites, and academic learning spaces.
             </p>
@@ -2803,7 +2788,7 @@ export default function App() {
         dept: "Academic Department",
         location: "Dubai (Hybrid)",
         type: "Full-time or Part-time",
-        desc: "Deliver practical, real-market trading education and proprietary fund management strategies to executive and postgraduate students."
+        desc: "Deliver practical, real-market trading education and structured strategy training to aspiring and experienced learners."
       },
       {
         id: "corp-relations",
@@ -2811,7 +2796,7 @@ export default function App() {
         dept: "Business Development",
         location: "Dubai (On-site)",
         type: "Full-time",
-        desc: "Build strategic relations with institutional funds, investment banks, and corporate entities in Dubai to secure postgraduate placements."
+        desc: "Build strategic relations with financial institutions, trading firms, and corporate entities in Dubai to support learner career growth."
       }
     ];
 
@@ -3188,15 +3173,14 @@ export default function App() {
                   </div>
 
                   <div className="flex items-center justify-center gap-4 border-t border-burgundy/10 pt-6 mt-4">
-                    <img
-                      src={test.img}
-                      alt={test.name}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-14 h-14 rounded-full object-cover border-2 border-gold shadow-sm"
-                    />
+                    <div
+                      aria-hidden="true"
+                      className="w-14 h-14 rounded-full bg-[#170105] text-gold border-2 border-gold shadow-sm flex items-center justify-center font-serif text-lg font-bold tracking-wider flex-shrink-0"
+                    >
+                      {test.initials}
+                    </div>
                     <div className="text-left">
-                      <h4 className="text-base text-burgundy font-serif font-bold">{test.name}</h4>
+                      <h3 className="text-base text-burgundy font-serif font-bold">{test.name}</h3>
                       <span className="font-sans text-[10px] uppercase tracking-wider text-text-secondary block mt-0.5">
                         {test.meta}
                       </span>
@@ -3224,14 +3208,16 @@ export default function App() {
           </button>
 
           {/* Dots */}
-          <div className="flex justify-center gap-3 mt-8">
+          <div className="flex justify-center gap-1 mt-6">
             {testimonials.map((_, index) => (
               <button
                 key={index}
                 onClick={() => setCurrentTestimonial(index)}
-                className={`border-none h-2 cursor-pointer transition-all duration-300 rounded-full ${index === currentTestimonial ? 'bg-gold-dark w-6' : 'bg-burgundy/15 w-2'}`}
+                className="p-2.5 flex items-center justify-center cursor-pointer border-none bg-transparent"
                 aria-label={`Slide ${index + 1}`}
-              />
+              >
+                <span className={`block h-2 transition-all duration-300 rounded-full ${index === currentTestimonial ? 'bg-gold-dark w-6' : 'bg-burgundy/15 w-2'}`} />
+              </button>
             ))}
           </div>
         </div>
@@ -3249,9 +3235,9 @@ export default function App() {
           <h2 className="text-4xl md:text-5xl font-serif text-burgundy mb-3 font-bold">
             Your Next Chapter Starts Here.
           </h2>
-          <h3 className="text-lg md:text-xl font-serif text-gold-dark mb-4 font-medium italic">
+          <p className="text-lg md:text-xl font-serif text-gold-dark mb-4 font-medium italic">
             Visit. Ask. Explore Your Learning Path.
-          </h3>
+          </p>
           <div className="w-[80px] h-[2px] bg-gold-gradient mx-auto mb-6"></div>
           <p className="text-sm md:text-base text-text-secondary max-w-[850px] mx-auto leading-relaxed text-justify md:text-center">
             Meet our team, explore the academy and discuss the programme that fits your experience and learning goals.
@@ -3377,7 +3363,7 @@ export default function App() {
                 <Phone className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="text-base font-serif text-burgundy font-bold mb-1 group-hover:text-gold transition-colors duration-300">Call Us</h4>
+                <h3 className="text-base font-serif text-burgundy font-bold mb-1 group-hover:text-gold transition-colors duration-300">Call Us</h3>
                 <p className="text-sm font-semibold text-text-secondary group-hover:text-burgundy transition-colors duration-200">+971 4 892 3151</p>
                 <span className="text-[11px] text-text-secondary/70">Click to call directly</span>
               </div>
@@ -3394,7 +3380,7 @@ export default function App() {
                 <MessageSquare className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="text-base font-serif text-burgundy font-bold mb-1 group-hover:text-gold transition-colors duration-300">WhatsApp</h4>
+                <h3 className="text-base font-serif text-burgundy font-bold mb-1 group-hover:text-gold transition-colors duration-300">WhatsApp</h3>
                 <p className="text-sm font-semibold text-text-secondary group-hover:text-burgundy transition-colors duration-200">+971 50 702 1275</p>
                 <span className="text-[11px] text-text-secondary/70">Open WhatsApp conversation</span>
               </div>
@@ -3407,7 +3393,7 @@ export default function App() {
                   <MapPin className="w-5 h-5 text-gold-dark" />
                 </div>
                 <div>
-                  <h4 className="text-base font-serif text-burgundy font-bold mb-1">Academy Location</h4>
+                  <h3 className="text-base font-serif text-burgundy font-bold mb-1">Academy Location</h3>
                   <p className="text-xs font-semibold text-burgundy-dark mb-1">
                     Beever Professional and Management Development Training LLC
                   </p>
@@ -3429,9 +3415,7 @@ export default function App() {
             {/* Website & Maps Links */}
             <div className="flex gap-4 items-center">
               <a
-                href="https://beeveracademy.com"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="https://www.beeveracademy.com/"
                 className="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-burgundy/5 border border-burgundy/15 hover:border-gold/50 text-xs font-bold text-burgundy transition-all duration-200"
               >
                 <Globe className="w-3.5 h-3.5 text-gold-dark" />
@@ -3465,7 +3449,7 @@ export default function App() {
           <div className="flex flex-col items-center justify-center text-center">
             {/* Logo used here */}
             <div className="gold-glass-logo-frame w-[130px] h-[130px] animate-logo-pulse mb-6">
-              <img src={logo} alt="Beever Academy Emblem" className="w-full h-full object-contain" />
+              <img src={logo} alt="Beever Academy Emblem" width="130" height="130" className="w-full h-full object-contain" />
             </div>
             <div className="w-[180px] h-[2px] bg-white/10 my-6 relative overflow-hidden">
               <div className="h-full bg-gold-gradient w-full animate-bar-fill"></div>
@@ -3485,7 +3469,7 @@ export default function App() {
           <a href="#home" className="flex items-center gap-3">
             {/* Logo used here */}
             <div className="gold-glass-logo-frame w-[54px] h-[54px] sm:w-[62px] sm:h-[62px] flex-shrink-0">
-              <img src={logo} alt="Beever Academy Logo" className="w-full h-full object-contain" />
+              <img src={logo} alt="Beever Academy Logo" width="62" height="62" className="w-full h-full object-contain" />
             </div>
             <span className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-2xl xl:text-3xl 2xl:text-4xl font-semibold tracking-wider transition-colors duration-300 text-white whitespace-nowrap">
               BEEVER <span className="text-gold">ACADEMY</span>
@@ -3622,7 +3606,7 @@ export default function App() {
             <a href="#home" className="flex items-center gap-3">
               {/* Logo used here */}
               <div className="gold-glass-logo-frame w-[64px] h-[64px] flex-shrink-0">
-                <img src={logo} alt="Beever Academy Logo" loading="lazy" decoding="async" className="w-full h-full object-contain" />
+                <img src={logo} alt="Beever Academy Logo" width="64" height="64" loading="lazy" decoding="async" className="w-full h-full object-contain" />
               </div>
               <span className="font-serif text-white text-[15px] sm:text-base font-semibold tracking-wider leading-snug max-w-[280px]">
                 Beever Professional and Management Development Training LLC
@@ -3654,9 +3638,9 @@ export default function App() {
 
           {/* Quick Links Col */}
           <div className="flex flex-col gap-6">
-            <h4 className="text-lg text-gold font-serif font-semibold relative pb-3 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-9 after:h-[1px] after:bg-gold">
+            <p className="text-lg text-gold font-serif font-semibold relative pb-3 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-9 after:h-[1px] after:bg-gold">
               Quick Links
-            </h4>
+            </p>
             <ul className="flex flex-col gap-4 text-xs text-text-light">
               {['about', 'programs', 'mentors', 'blog', 'contact'].map(link => (
                 <li key={link}>
@@ -3670,9 +3654,9 @@ export default function App() {
 
           {/* Programs Col */}
           <div className="flex flex-col gap-6">
-            <h4 className="text-lg text-gold font-serif font-semibold relative pb-3 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-9 after:h-[1px] after:bg-gold">
+            <p className="text-lg text-gold font-serif font-semibold relative pb-3 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-9 after:h-[1px] after:bg-gold">
               Programmes
-            </h4>
+            </p>
             <ul className="flex flex-col gap-4 text-xs text-text-light">
               {[
                 { name: 'Programme 01 – Foundation', fee: 'AED 1,850' },
@@ -3691,14 +3675,14 @@ export default function App() {
 
           {/* Contact Col */}
           <div className="flex flex-col gap-6">
-            <h4 className="text-lg text-gold font-serif font-semibold relative pb-3 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-9 after:h-[1px] after:bg-gold">
+            <p className="text-lg text-gold font-serif font-semibold relative pb-3 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-9 after:h-[1px] after:bg-gold">
               Contact Us
-            </h4>
+            </p>
             <ul className="flex flex-col gap-5 text-xs text-text-light">
               <li className="flex gap-4 items-start">
                 <MapPin className="w-[18px] h-[18px] text-gold mt-[2px] flex-shrink-0" />
                 <a href="https://maps.google.com/?q=Aspin+Commercial+Tower+Dubai" target="_blank" rel="noopener noreferrer" className="hover:text-gold-light transition-colors duration-200 leading-relaxed">
-                  Office 4904, 49th Floor, Aspin Commercial Tower, Sheikh Zayed Road, Dubai, UAE (Near Financial Centre Metro, Exit 2)
+                  Office 4904, 49th Floor, Aspin Commercial Tower, Sheikh Zayed Road, Trade Centre First, Dubai, UAE (Near Financial Centre Metro, Exit 2)
                 </a>
               </li>
               <li className="flex gap-4 items-start">
@@ -3714,9 +3698,15 @@ export default function App() {
                 </a>
               </li>
               <li className="flex gap-4 items-start">
+                <Mail className="w-[18px] h-[18px] text-gold mt-[2px] flex-shrink-0" />
+                <a href="mailto:info@beeveracademy.com" className="hover:text-gold-light transition-colors duration-200">
+                  info@beeveracademy.com
+                </a>
+              </li>
+              <li className="flex gap-4 items-start">
                 <Globe className="w-[18px] h-[18px] text-gold mt-[2px] flex-shrink-0" />
-                <a href="https://beeveracademy.com" target="_blank" rel="noopener noreferrer" className="hover:text-gold-light transition-colors duration-200">
-                  beeveracademy.com
+                <a href="https://www.beeveracademy.com/" className="hover:text-gold-light transition-colors duration-200">
+                  www.beeveracademy.com
                 </a>
               </li>
               <li className="flex gap-4 items-start">
@@ -3730,12 +3720,12 @@ export default function App() {
 
         {/* Bottom Bar */}
         <div className="bg-[#240000] border-t border-white/5 py-8">
-          <div className="max-w-[1440px] mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-white/40">
-            <p>&copy; 2026 Beever Professional And Management Development Training LLC. All Rights Reserved. Designed for Luxury Educational Institutions.</p>
-            <div className="flex items-center gap-8">
+          <div className="max-w-[1440px] mx-auto px-6 sm:px-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-white/40 text-center md:text-left">
+            <p>&copy; 2026 Beever Professional and Management Development Training LLC. All Rights Reserved.</p>
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
               <a href="#" className="hover:text-white">Privacy Policy</a>
               <a href="#" className="hover:text-white">Terms of Service</a>
-              <a href="#" className="hover:text-white">Sitemap</a>
+              <a href="/sitemap.xml" className="hover:text-white">Sitemap</a>
               <a
                 href="https://www.instagram.com/intellex.web?igsh=MWZyenU0bWc3M2RxOQ=="
                 target="_blank"
